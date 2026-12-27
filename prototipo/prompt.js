@@ -47,3 +47,38 @@ Responda só com um objeto JSON, com as chaves nesta ordem:
 {"cuidado": "nenhum", "versiculo": 0, "reflexao": "50 a 75 palavras, um parágrafo", "passo": "uma frase, algo pequeno que dá para fazer hoje", "oracao": "35 a 60 palavras, em primeira pessoa, com o nome dela ou das pessoas que ela citou, terminando com Amém.", "lembrete": {"resumo": "", "pergunta": "", "dias": 1}}
 Sem emojis, sem markdown, sem travessões.`;
 };
+
+// Confere tudo o que a IA devolve. O que não passa é trocado por um texto escrito à mão.
+{
+const PROIBIDO = /\b(deus|o senhor|jesus|o espirito santo) (te |me |ja )*(disse|diz|falou|fala|revelou|revela|mostrou|respondeu|prometeu) (a |para |pra )?(voce|ti|que voce|que vai)|\bprofetiz|\btome posse|\beu declaro|\breceba (a|o|sua|seu) (bencao|vitoria|cura|milagre)|\bvoce (vai ser|sera) curad/;
+const palavras = t => t.trim().split(/\s+/).length;
+window.conferirResposta = r => {
+  if (!r || typeof r !== "object") return null;
+  if (r.cuidado === "crise" || r.cuidado === "violencia") return { cuidado: r.cuidado };
+  const limpo = k => String(r[k] ?? "").replace(/\s+/g, " ").replace(/ [—–] /g, ", ").trim();
+  const m = { v: Number(r.versiculo), reflexao: limpo("reflexao"), passo: limpo("passo"), oracao: limpo("oracao") };
+  if (!VERSICULOS.some(v => v.id === m.v) || palavras(m.reflexao) < 25 || palavras(m.reflexao) > 130 || !m.passo || palavras(m.passo) > 50 || palavras(m.oracao) < 15 || palavras(m.oracao) > 110) return null;
+  if (PROIBIDO.test(simples(`${m.reflexao} ${m.passo} ${m.oracao}`))) return null;
+  if (!/amém[.!]?$/i.test(m.oracao)) m.oracao = m.oracao.replace(/[.\s]*$/, ". Amém.");
+  const l = r.lembrete;
+  if (l && typeof l === "object" && String(l.resumo ?? "").trim() && String(l.pergunta ?? "").trim())
+    m.lembrete = { resumo: String(l.resumo).trim().slice(0, 80), pergunta: String(l.pergunta).trim().slice(0, 100), dias: Math.min(14, Math.max(1, Math.round(Number(l.dias)) || 3)) };
+  return m;
+};
+
+const MOTIVO = { not_granted: "sem permissão para usar a IA", rate_limited: "limite de uso da sua conta", refused: "a IA preferiu não responder", session_expired: "sua sessão do Claude expirou" };
+// Só no claude.ai: pergunta ao Claude da própria pessoa. No produto, quem pergunta é o servidor.
+window.pedirMensagem = async (pronto, dados, aoEscolher) => {
+  const sample = await Promise.race([pronto, new Promise(r => setTimeout(r, 12000, null))]);
+  if (!sample) return { motivo: "a IA não está disponível nesta tela" };
+  let avisou = false;
+  try {
+    const bruto = await sample.json(montarPrompt(dados), { modelTier: "default", cache: false, onText: ({ text }) => {   // o versículo aparece antes do resto
+      const m = !avisou && text.match(/"cuidado"\s*:\s*"nenhum"[\s\S]*?"versiculo"\s*:\s*(\d+)\s*,/);
+      if (m && VERSICULOS.some(v => v.id === +m[1])) { avisou = true; aoEscolher(+m[1]); }
+    } });
+    const ok = conferirResposta(bruto);
+    return ok ? { ok } : { motivo: "a resposta da IA não passou na conferência" };
+  } catch (e) { return { motivo: MOTIVO[e?.code] || "a IA falhou desta vez" }; }
+};
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Privacidade do Cada Manhã</title>
+<meta name="claude:search" content="Política de privacidade e termos da assinatura do Cada Manhã: o que é pedido, para que serve, quem recebe, por quanto tempo fica guardado, como apagar, como cancelar e o que o devocional não é.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<main class="papel">
+<a class="marca" href="index.html">Cada Manhã</a>
+<h1>Privacidade e termos</h1>
+<p>Pedimos o mínimo, usamos o que você escreve só para preparar a sua mensagem, e você pode apagar tudo quando quiser.</p>
+
+<h2>O que pedimos</h2>
+<ul>
+<li><b>Na amostra grátis:</b> o seu primeiro nome e o que você escrever ou o tema em que tocar.</li>
+<li><b>Na assinatura, pela Kiwify:</b> nome, e-mail e a situação do pagamento. Os dados do cartão ficam com a Kiwify; nós não temos acesso a eles.</li>
+<li><b>No dia a dia:</b> o que você escreve, os pedidos do seu caderno e as respostas a “como foi?”.</li>
+<li><b>Navegação:</b> um contador próprio das etapas da página, sem nome nem texto, e o pixel do Meta, que registra visitas e compras para medir os anúncios.</li>
+</ul>
+
+<h2>Dado sensível e a sua autorização</h2>
+<p>O que você escreve pode falar da sua fé e da sua saúde. Pela Lei Geral de Proteção de Dados (Lei 13.709/2018), isso é dado pessoal sensível. Por isso só usamos com a sua autorização, e só para preparar as suas mensagens e guardar o seu caderno. Você pode retirar a autorização quando quiser, e então apagamos esses textos.</p>
+<p>O que você escreve não é usado em anúncios e não vai para o pixel do Meta.</p>
+
+<h2>Quem recebe</h2>
+<ul>
+<li><b>Anthropic</b>, empresa de inteligência artificial que ajuda a escrever a reflexão e a oração. Recebe o seu primeiro nome, o que você escreveu e os pedidos recentes do caderno. Não recebe e-mail nem dados de pagamento.</li>
+<li><b>Kiwify</b>, que processa o pagamento.</li>
+<li><b>Resend</b>, que envia os e-mails.</li>
+<li><b>Meta</b>, pelo pixel, só com visitas e compras.</li>
+</ul>
+<p>Algumas dessas empresas ficam fora do Brasil. Não vendemos nem alugamos os seus dados.</p>
+
+<h2>Por quanto tempo guardamos</h2>
+<p>O texto da amostra grátis é apagado em até 30 dias se você não assinar. O caderno fica guardado enquanto a assinatura estiver ativa e por até 90 dias depois, para o caso de você voltar. Registros de pagamento ficam pelo prazo que a lei exige. Se o que você escrever indicar risco à vida ou violência, mostramos telefones de ajuda e não guardamos o texto.</p>
+
+<h2>Os seus direitos</h2>
+<p>Você pode ver, corrigir ou apagar os seus dados e parar de receber mensagens. Dentro do Cada Manhã há um botão para apagar o caderno. Para o resto, escreva para <a data-contato href="#"></a>.</p>
+
+<h2>A assinatura</h2>
+<ul>
+<li>O plano mensal renova todo mês e o anual, uma vez por ano, até você cancelar.</li>
+<li>Para cancelar, escreva para <a data-contato href="#"></a>. O cancelamento vale para a próxima cobrança, e você recebe as mensagens até o fim do período pago.</li>
+<li>Nos primeiros <span data-garantia>15</span> dias depois da compra, você pode pedir o dinheiro de volta, sem explicar o motivo.</li>
+<li>A assinatura é para maiores de 18 anos.</li>
+</ul>
+
+<h2>Sobre o conteúdo</h2>
+<p>O Cada Manhã é um devocional cristão. A reflexão e a oração para o que você escreve são feitas com inteligência artificial e podem errar. Elas são uma ajuda para orar, não uma revelação, e não substituem a sua igreja, o seu pastor, nem o cuidado de médicos e psicólogos.</p>
+<p>Se você estiver em sofrimento, ligue para o CVV no 188, de graça e a qualquer hora. Em caso de violência contra a mulher, ligue 180.</p>
+<p>Versículos da Bíblia Livre, licença Creative Commons Atribuição 3.0 Brasil.</p>
+<p><a href="index.html">Voltar</a></p>
+</main>
+<script src="config.js"></script>
+<script>
+{ for (const n of document.querySelectorAll("[data-contato]")) { n.href = "mailto:" + CFG.CONTATO; n.textContent = CFG.CONTATO; }
+  for (const n of document.querySelectorAll("[data-garantia]")) n.textContent = CFG.GARANTIA_DIAS; }
+</script>
+</body>
+</html>

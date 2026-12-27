@@ -100,5 +100,11 @@ window.CUIDADO = {
                ["180", "Central de Atendimento à Mulher", "Gratuito, 24 horas. Orienta e recebe denúncia, e você não precisa se identificar."],
                ["100", "Disque Direitos Humanos", "Para violência contra criança, pessoa idosa ou com deficiência."]],
     depois: "Se puder, vá para perto de alguém de confiança e conte o que está acontecendo.",
-    oracao: "Senhor, protege {nome}. Mostra um caminho seguro e pessoas em quem confiar. Amém." },
+    oracao: "Senhor, cuida de {nome}. Mostra um caminho seguro e pessoas em quem confiar. Amém." },
 };
+
+// Ajudantes usados pelo app e pela página de vendas
+window.simples = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
+window.temaDe = id => TEMAS.find(t => t.id === id) || TEMA_GERAL;
+window.temaDoTexto = texto => TEMAS.find(t => new RegExp(`\\b(${t.pistas})`).test(simples(texto))) || TEMA_GERAL;
+window.desabafoGrave = texto => ["crise", "violencia"].find(k => CUIDADO[k].pistas.test(simples(texto)));

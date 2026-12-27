@@ -4,8 +4,6 @@ const $ = id => document.getElementById(id);
 const CHAVE = "cada-manha-prototipo-1";
 const porId = new Map(VERSICULOS.map(v => [v.id, v]));
 const porRef = new Map(VERSICULOS.map(v => [v.ref, v]));
-const temaDe = id => TEMAS.find(t => t.id === id) || TEMA_GERAL;
-const simples = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ");
 
 /* ---------- estado (fica só neste navegador) ---------- */
 const novoEstado = () => ({
@@ -80,39 +78,10 @@ function mostrarCuidado(tipo) {
 }
 
 /* ---------- IA ---------- */
-const PROIBIDO = /\b(deus|o senhor|jesus|o espirito santo) (te |me |ja )*(disse|diz|falou|fala|revelou|revela|mostrou|respondeu|prometeu) (a |para |pra )?(voce|ti|que voce|que vai)|\bprofetiz|\btome posse|\beu declaro|\breceba (a|o|sua|seu) (bencao|vitoria|cura|milagre)|\bvoce (vai ser|sera) curad/;
-const palavras = t => t.trim().split(/\s+/).length;
-function conferir(r) {
-  if (!r || typeof r !== "object") return null;
-  if (r.cuidado === "crise" || r.cuidado === "violencia") return { cuidado: r.cuidado };
-  const limpo = k => String(r[k] ?? "").replace(/\s+/g, " ").replace(/ [—–] /g, ", ").trim();
-  const m = { v: Number(r.versiculo), reflexao: limpo("reflexao"), passo: limpo("passo"), oracao: limpo("oracao") };
-  if (!porId.has(m.v) || palavras(m.reflexao) < 25 || palavras(m.reflexao) > 130 || !m.passo || palavras(m.passo) > 50 || palavras(m.oracao) < 15 || palavras(m.oracao) > 110) return null;
-  if (PROIBIDO.test(simples(`${m.reflexao} ${m.passo} ${m.oracao}`))) return null;
-  if (!/amém[.!]?$/i.test(m.oracao)) m.oracao = m.oracao.replace(/[.\s]*$/, ". Amém.");
-  const l = r.lembrete;
-  if (l && typeof l === "object" && String(l.resumo ?? "").trim() && String(l.pergunta ?? "").trim())
-    m.lembrete = { resumo: String(l.resumo).trim().slice(0, 80), pergunta: String(l.pergunta).trim().slice(0, 100), dias: Math.min(14, Math.max(1, Math.round(Number(l.dias)) || 3)) };
-  return m;
-}
 const claudePronto = window.claude?.use ? window.claude.use("sample").catch(() => null) : Promise.resolve(null);
-const comPrazo = (p, ms) => Promise.race([p, new Promise(r => setTimeout(r, ms, null))]);
-const MOTIVO = { not_granted: "sem permissão para usar a IA", rate_limited: "limite de uso da sua conta", refused: "a IA preferiu não responder", session_expired: "sua sessão do Claude expirou" };
-
 async function perguntar(texto, tema, aoEscolher) {
-  const sample = await comPrazo(claudePronto, 12000);
-  if (!sample) return { motivo: "a IA não está disponível nesta tela" };
-  const prompt = montarPrompt({ nome: E.nome, data: extenso(E.dia), texto, tema: tema && temaDe(tema).nome, versiculos: VERSICULOS,
-    pedidos: E.pedidos.filter(p => p.estado === "orando").slice(-4).map(p => ({ pedido: p.resumo, desde: curta(p.criado) })) });
-  let avisou = false;
-  try {
-    const bruto = await sample.json(prompt, { modelTier: "default", cache: false, onText: ({ text }) => {   // o versículo aparece antes do resto
-      const m = !avisou && text.match(/"cuidado"\s*:\s*"nenhum"[\s\S]*?"versiculo"\s*:\s*(\d+)\s*,/);
-      if (m && porId.has(+m[1])) { avisou = true; aoEscolher(+m[1]); }
-    } });
-    const ok = conferir(bruto);
-    return ok ? { ok } : { motivo: "a resposta da IA não passou na conferência" };
-  } catch (e) { return { motivo: MOTIVO[e?.code] || "a IA falhou desta vez" }; }
+  return pedirMensagem(claudePronto, { nome: E.nome, data: extenso(E.dia), texto, tema: tema && temaDe(tema).nome, versiculos: VERSICULOS,
+    pedidos: E.pedidos.filter(p => p.estado === "orando").slice(-4).map(p => ({ pedido: p.resumo, desde: curta(p.criado) })) }, aoEscolher);
 }
 
 let ocupado = false;
@@ -122,7 +91,7 @@ async function enviar() {
   if (ocupado) return;
   if (!texto && !tema) { $("aviso").textContent = "Escreva uma linha ou toque num tema. Se preferir, a mensagem de hoje já está logo abaixo."; $("texto").focus(); return; }
   const inicio = Date.now(), dia = E.dia, alvo = $("mensagem");
-  const grave = ["crise", "violencia"].find(k => CUIDADO[k].pistas.test(simples(texto)));
+  const grave = desabafoGrave(texto);
   let nova, origem;
   if (grave) { nova = { cuidado: grave }; origem = "Texto de cuidado, sem passar pela IA"; }
   else if (!texto) { nova = doTema(temaDe(tema), { tema }); origem = "Texto pronto do tema, sem custo de IA"; }
@@ -134,7 +103,7 @@ async function enviar() {
     ocupado = false; $("enviar").disabled = false; $("enviar").textContent = "Preparar a minha oração";
     if (r.ok) { nova = r.ok; origem = r.ok.cuidado ? "Texto de cuidado, percebido pela IA" : "IA, com versículo do banco"; }
     else {
-      const achado = tema || TEMAS.find(t => new RegExp(`\\b(${t.pistas})`).test(simples(texto)))?.id || "geral";
+      const achado = tema || temaDoTexto(texto).id;
       nova = doTema(temaDe(achado), { tema: achado }); origem = `Texto de reserva (${r.motivo})`;
     }
     if (E.dia !== dia) return tudo();   // mudou de dia enquanto esperava

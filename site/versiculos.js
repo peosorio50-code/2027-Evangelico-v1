@@ -1,0 +1,1 @@
+../prototipo/versiculos.js
