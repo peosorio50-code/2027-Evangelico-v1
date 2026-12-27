@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cada Manhã</title>
+<meta name="claude:search" content="Protótipo do Cada Manhã, um devocional diário cristão. A pessoa escreve uma linha sobre o dia e recebe um versículo, uma reflexão, um passo e uma oração para aquilo; os pedidos ficam num caderno e a página pergunta depois como foi. Tela de celular com um amanhecer ilustrado e um painel de testes. Também: app de oração, diário de fé, devocional 2027.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="ceu" id="ceu">
+  <svg class="paisagem" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="gCeu" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" style="stop-color:var(--ceu1)"/><stop offset=".55" style="stop-color:var(--ceu2)"/><stop offset=".86" style="stop-color:var(--ceu3)"/>
+      </linearGradient>
+      <linearGradient id="gLonge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--longe)"/><stop offset="1" style="stop-color:var(--ceu3)"/></linearGradient>
+      <linearGradient id="gMeio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--meio)"/><stop offset="1" style="stop-color:var(--longe)"/></linearGradient>
+    </defs>
+    <rect width="1200" height="420" fill="url(#gCeu)"/>
+    <g class="sol"><circle cx="690" cy="300" r="150" style="fill:var(--sol)" opacity=".22"/><circle cx="690" cy="300" r="98" style="fill:var(--sol)" opacity=".38"/><circle cx="690" cy="300" r="58" style="fill:var(--sol)"/></g>
+    <path d="M0 268 C90 236 170 262 262 248 S430 196 520 232 S650 286 742 262 S920 190 1010 226 S1140 262 1200 240 V420 H0Z" fill="url(#gLonge)"/>
+    <path d="M0 322 C120 270 236 288 340 306 S520 336 640 312 S850 256 966 288 S1130 326 1200 304 V420 H0Z" fill="url(#gMeio)"/>
+    <path d="M0 352 C150 330 300 372 470 356 S760 306 930 338 S1120 372 1200 356 V420 H0Z" style="fill:var(--perto)"/>
+    <!-- casa com a luz acesa -->
+    <g transform="translate(742 268)">
+      <path d="M-8 72 L112 72 L150 84 L-46 86Z" style="fill:var(--sombra)" opacity=".5"/>
+      <rect x="0" y="28" width="66" height="46" style="fill:var(--parede2)"/><rect x="66" y="28" width="34" height="46" style="fill:var(--parede2)"/>
+      <path d="M0 28 L26 4 L52 28 V74 H0Z" style="fill:var(--parede)"/>
+      <path d="M-7 31 L26 0 L34 0 L108 0 L108 31 L52 31 L26 6 L-1 34Z" style="fill:var(--telha)"/><path d="M26 0 L108 0 L108 7 L32 7Z" style="fill:var(--telha2)"/>
+      <rect x="14" y="40" width="18" height="17" style="fill:var(--luz)"/><path d="M23 40V57M14 48.5H32" style="stroke:var(--telha)" stroke-width="1.6"/>
+      <rect x="70" y="42" width="15" height="32" style="fill:var(--telha)"/><rect x="84" y="-14" width="9" height="20" style="fill:var(--parede2)"/>
+    </g>
+    <!-- ipê-amarelo -->
+    <g transform="translate(606 214)">
+      <path d="M22 132 C27 104 24 84 10 58 M24 100 C34 80 44 74 56 58 M23 90 C22 70 30 54 32 38" style="stroke:var(--tronco)" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <g style="fill:var(--ipe2)"><circle cx="4" cy="54" r="21"/><circle cx="58" cy="56" r="21"/><circle cx="30" cy="62" r="19"/></g>
+      <g style="fill:var(--ipe)"><circle cx="12" cy="38" r="21"/><circle cx="36" cy="24" r="24"/><circle cx="60" cy="40" r="20"/><circle cx="36" cy="46" r="16"/></g>
+    </g>
+    <path d="M0 392 C220 366 420 402 640 386 S1010 376 1200 396 V420 H0Z" style="fill:var(--chao)"/>
+  </svg>
+  <div class="topo">
+    <span class="marca">Cada Manhã</span>
+    <nav aria-label="Telas"><a href="#hoje" id="aba-hoje">Hoje</a><a href="#caderno" id="aba-caderno">Caderno</a></nav>
+  </div>
+  <div class="saudacao"><h1 id="saudacao">Bom dia, Ana</h1><p id="data"></p></div>
+</header>
+
+<div class="grade">
+<main id="app">
+  <section id="tela-hoje">
+    <form class="escrever" id="escrever" novalidate>
+      <label for="texto">O que está no seu coração hoje?</label>
+      <textarea id="texto" rows="3" maxlength="600" placeholder="Escreva uma linha. Por exemplo: amanhã tenho uma conversa difícil no trabalho."></textarea>
+      <p class="dica" id="dica-temas">Sem palavras hoje? Toque num tema.</p>
+      <div class="temas" id="temas" role="group" aria-labelledby="dica-temas"></div>
+      <button class="principal" id="enviar" type="submit">Preparar a minha oração</button>
+      <p class="aviso" id="aviso" role="status"></p>
+    </form>
+    <div id="lembrete" aria-live="polite"></div>
+    <article id="mensagem" aria-live="polite" tabindex="-1"></article>
+    <p class="rodape">Versículos da Bíblia Livre (CC BY). A reflexão e a oração para o que você escreve são feitas com inteligência artificial. São uma ajuda para orar, não uma revelação, e não substituem a sua igreja nem o seu pastor.</p>
+  </section>
+
+  <section id="tela-caderno" hidden>
+    <h2>Seu caderno de orações</h2>
+    <form class="novo" id="novo" novalidate>
+      <label for="novo-pedido">Novo pedido</label>
+      <div><input id="novo-pedido" type="text" maxlength="80" placeholder="a viagem da Júlia" autocomplete="off"><button type="submit">Guardar</button></div>
+    </form>
+    <div id="caderno"></div>
+    <p class="rodape">O que você escreve fica só no seu caderno. A IA lê para preparar a oração, e você apaga quando quiser. <button class="texto" id="apagar" type="button">Apagar tudo</button></p>
+  </section>
+</main>
+
+<aside aria-label="Painel de testes">
+  <h2>Painel de testes</h2>
+  <p>Só existe no protótipo. A assinante não vê esta parte.</p>
+  <label for="nome">Nome da assinante</label>
+  <input id="nome" type="text" maxlength="24" autocomplete="off">
+  <h3>Passar o tempo</h3>
+  <div class="linha"><button type="button" id="avancar">Próximo dia</button><button type="button" id="pular">Ir ao próximo lembrete</button><button type="button" id="voltar">Voltar ao dia 1</button></div>
+  <h3>Frases para experimentar</h3>
+  <div class="frases" id="frases"></div>
+  <h3>Última resposta</h3>
+  <dl id="tecnico"><dt>Origem</dt><dd>Mensagem pronta do dia</dd></dl>
+  <p class="nota">Neste protótipo, a IA usa a sua conta do Claude e pede permissão na primeira vez. No produto será uma adaptação por dia; aqui você testa quantas quiser.</p>
+</aside>
+</div>
+
+<script src="versiculos.js"></script>
+<script src="textos.js"></script>
+<script src="prompt.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
