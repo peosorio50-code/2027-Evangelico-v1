@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Assinatura confirmada | Cada Manhã</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Literata:opsz,wght@7..72,400;7..72,500;7..72,600&display=swap">
+<link rel="stylesheet" href="manha.css">
+</head>
+<body class="assinante obrigado">
+<div class="grade">
+<main id="app">
+  <p class="marca">Cada Manhã</p>
+  <h1>Que bom ter você aqui</h1>
+  <p class="reflexao" id="quando"></p>
+  <ol class="passos">
+    <li><b>Abra o seu e-mail.</b><span>Mandamos o link do seu espaço para o endereço que você usou na compra. No cartão, chega em poucos minutos. No Pix, assim que o banco confirmar.</span></li>
+    <li><b>Toque em “Abrir o meu espaço”.</b><span>Você já pode escrever como está o seu dia e guardar os seus pedidos de oração.</span></li>
+    <li><b>Adicione o remetente aos contatos.</b><span>Assim a mensagem das 6h não cai no spam.</span></li>
+  </ol>
+  <form class="entrar" id="reenviar" novalidate>
+    <h2>Não chegou?</h2>
+    <p>Olhe no spam e em Promoções. Se não estiver lá, digite o e-mail da compra e mandamos de novo.</p>
+    <label for="email">E-mail da compra</label>
+    <input id="email" type="email" maxlength="120" autocomplete="email" inputmode="email">
+    <p class="aviso" id="aviso" role="status"></p>
+    <button class="principal" type="submit" id="mandar">Mandar o link de novo</button>
+  </form>
+  <p class="rodape">Se digitou o e-mail errado na compra, escreva para <a id="contato" href="#"></a>.</p>
+</main>
+</div>
+<script src="config.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), [a, m, d] = CFG.INICIO.split("-").map(Number), inicio = new Date(a, m - 1, d), hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  $("quando").textContent = hoje < inicio ? `A sua primeira manhã chega ${inicio.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}, às 6h.` : "A sua primeira manhã chega amanhã, às 6h.";
+  $("contato").href = "mailto:" + CFG.CONTATO; $("contato").textContent = CFG.CONTATO;
+  $("reenviar").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const email = $("email").value.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { $("aviso").textContent = "Escreva o e-mail completo, como maria@gmail.com."; return $("email").focus(); }
+    $("mandar").disabled = true; $("aviso").className = "aviso";
+    try {
+      const r = await fetch(CFG.API + "/api/manha/link", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email }) });
+      if (!r.ok) throw 0;
+      try { localStorage.setItem("manha_email", email); } catch { /* sem armazenamento */ }
+      $("aviso").className = "aviso certo"; $("aviso").textContent = "Pedido feito. Se a compra já foi confirmada, o link chega em alguns minutos.";
+    } catch { $("aviso").textContent = "Não consegui agora. Confira a internet e tente de novo."; }
+    $("mandar").disabled = false;
+  });
+}
+</script>
+</body>
+</html>

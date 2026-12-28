@@ -1,0 +1,11 @@
+# Regras do Cloudflare Pages. Se trocar o endereço da API no config.js, troque aqui também.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+/manha*
+  Referrer-Policy: no-referrer
+  X-Robots-Tag: noindex
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://api.mapadaalma.online; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+/obrigado*
+  X-Robots-Tag: noindex

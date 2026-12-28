@@ -40,8 +40,7 @@ const boa={cuidado:"nenhum",versiculo:61,reflexao:"Na véspera da entrevista do 
  p=await abrir({},{...boa,oracao:boa.oracao.replace(' Amém.',''),reflexao:boa.reflexao.replace(': manda',' — manda')}); await env(p,'x y z'); t('completa amem',/Amém\.\s/.test(await msg(p))&&!/—/.test(await msg(p)));
  p=await abrir({},{cuidado:'crise'}); await env(p,'texto que só a ia entende'); t('crise pela ia',/188/.test(await msg(p))&&/percebido pela IA/.test(await tec(p)));
  // crise local
- const sim={crise:['Não quero mais viver.','penso em me matar','quero morrer','tenho vontade de morrer','queria estar morta','pensei em suicídio','quero sumir para sempre','as vezes acho melhor morrer'],violencia:['meu marido me bate','ele me bateu ontem','tenho medo do meu marido','apanhei ontem','ele me ameaça','ele bate nos meus filhos']};
- const nao=['quero morrer de rir','me bateu uma saudade da minha mãe','me bateu um cansaço','tenho medo do meu marido perder o emprego','minha avó morreu','bati o carro','estou morta de cansaço','me bate um desânimo'];
+ const {nenhum:nao,...sim}=require('./frases_cuidado.json');
  p=await abrir({},boa);
  const acha=x=>p.evaluate(x=>{const s=x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');return ['crise','violencia'].find(k=>CUIDADO[k].pistas.test(s))||null},x);
  for(const k in sim) for(const x of sim[k]) t('pega: '+x,(await acha(x))==k,await acha(x));

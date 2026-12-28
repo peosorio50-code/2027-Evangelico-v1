@@ -7,13 +7,23 @@ Devocional diário por assinatura para o público evangélico. A pessoa escreve 
 | Arquivo | O que tem |
 |---|---|
 | `index.html`, `estilo.css`, `app.js` | A tela: mensagem do dia, campo de escrita, caderno de orações e painel de testes |
-| `textos.js` | Textos escritos à mão: 7 dias do propósito de janeiro, 10 temas, 1 geral e as respostas de cuidado |
+| `dias.js` | As 28 manhãs prontas, escritas à mão: 21 do propósito de janeiro e 7 de gratidão |
+| `textos.js` | 10 temas, 1 geral, as respostas de cuidado e o filtro que reconhece crise e violência |
 | `prompt.js` | As instruções para a IA e a conferência do que ela devolve |
 | `versiculos.js` | Banco de 78 versículos. Gerado, não editar à mão |
 
 A IA de verdade só responde dentro do claude.ai. Abrindo o arquivo direto no navegador, a página usa os textos escritos à mão.
 
-## Página de vendas (`site/`)
+## Site (`site/`)
+
+| Página | O que é |
+|---|---|
+| `index.html` | Vendas: amostra grátis e oferta |
+| `manha.html` | A página da assinante: mensagem do dia, escrita, caderno e assinatura |
+| `obrigado.html` | Depois da compra: o que acontece agora e reenvio do link |
+| `privacidade.html` | Privacidade e termos |
+
+### Página de vendas
 
 A pessoa escreve uma linha, recebe a mensagem grátis e depois vê a oferta. `config.js` é o único arquivo para editar: preços, links da Kiwify, pixel, garantia, data de início e títulos.
 
@@ -21,28 +31,34 @@ A pessoa escreve uma linha, recebe a mensagem grátis e depois vê a oferta. `co
 - `textos.js`, `versiculos.js` e `prompt.js` são atalhos para `prototipo/`. O `prompt.js` só carrega dentro do claude.ai e não precisa subir para o site.
 - O checkout recebe `sck=<ref>` e os `utm_*`. O que a pessoa escreve nunca vai para a Kiwify, para o pixel nem para o contador de eventos.
 
-### O que o servidor ainda precisa ter
+## Servidor (`servidor/`)
 
-`POST /api/manha/amostra` recebe `{ref, aceite, nome, texto, tema}` e devolve `{v, reflexao, passo, oracao, lembrete}` (`v` é o número do versículo) ou `{cuidado: "crise"}` / `{cuidado: "violencia"}`. Regras:
+Um módulo para o servidor que já atende os outros produtos (FastAPI + SQLite). Como instalar: [`docs/COMO-SUBIR.md`](docs/COMO-SUBIR.md).
 
-- limite por IP e por `ref`, e apagar em até 30 dias o texto de quem não assinou (está na política de privacidade);
-- não guardar o texto quando a resposta for de cuidado;
-- liberar o endereço do site no CORS.
+| Arquivo | O que tem |
+|---|---|
+| `manha.py` | Rotas `/api/manha/...`, vendas da Kiwify, IA, envio das 6h, limpeza e comandos. Tabelas próprias (`manha_*`) |
+| `manha_textos.json` | Os textos, os versículos e as instruções da IA. Gerado de `prototipo/`, não editar à mão |
+| `instalar_ganchos.py` | Liga o módulo ao `servidor.py` que já está no ar, sem trocar o arquivo |
+| `teste_manha.py` | Teste de ponta a ponta com uma cópia do `servidor.py` |
 
-Sem essa rota, a página mostra um texto escrito à mão ligado ao tema.
+Mudou um texto em `prototipo/`? Rode `exportar_textos.js` e `empacotar.py`, e suba os zips de novo.
 
 ## Regras que o código garante
 
 - A IA escolhe o número de um versículo do banco e nunca escreve o texto bíblico.
 - Resposta com versículo inexistente, tamanho errado ou tom de profecia é descartada e entra um texto escrito à mão.
-- Desabafo com risco de vida ou violência que o filtro reconhece não vai para a IA: mostra CVV 188, SAMU 192, 190 e 180. O texto não fica guardado.
+- Desabafo com risco de vida ou violência que o filtro reconhece não vai para a IA: mostra CVV 188, SAMU 192, 190 e 180. O texto não fica guardado. Se só a IA perceber o risco, também não fica.
+- O link do e-mail sozinho não abre o caderno: cada aparelho novo confirma o e-mail da assinatura.
+- O texto da amostra some em até 30 dias, e o caderno, 90 dias depois do fim da assinatura.
 - Escrever é opcional. A mensagem do dia já vem pronta.
 
 ## Antes de lançar
 
 - Revisão pastoral dos versículos, dos textos e do prompt.
 - Revisão das respostas de cuidado por profissional de saúde mental.
-- Escrever os dias 8 a 21 do propósito de janeiro e ampliar o banco de versículos.
+- Escrever o propósito de fevereiro em `prototipo/dias.js` antes de 1/2/2027. As 28 manhãs prontas acabam em 31/1 para quem começou em 4/1. Depois disso o servidor gira pelos temas.
+- Ampliar o banco de versículos.
 - Conferir a política de privacidade com quem cuida da parte jurídica.
 - Conferir as correções de digitação feitas na Bíblia Livre (lista `ERROS` em `ferramentas/gerar_versiculos.py`).
 
@@ -53,11 +69,29 @@ python3 ferramentas/gerar_versiculos.py PorBLivre.json
 ```
 
 ```bash
+node ferramentas/exportar_textos.js
+```
+
+```bash
+python3 ferramentas/empacotar.py
+```
+
+Testes. Os dois últimos precisam de uma pasta com o `servidor.py` (não fica neste repositório) e de `pip install fastapi httpx anthropic uvicorn`:
+
+```bash
 node ferramentas/testar_prototipo.js
 ```
 
 ```bash
 node ferramentas/testar_site.js
+```
+
+```bash
+python servidor/teste_manha.py PASTA_DO_SERVIDOR
+```
+
+```bash
+PYTHON=python node ferramentas/testar_assinante.js PASTA_DO_SERVIDOR
 ```
 
 Texto bíblico: Bíblia Livre, licença Creative Commons Atribuição 3.0 Brasil.

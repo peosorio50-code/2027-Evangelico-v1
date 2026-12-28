@@ -48,8 +48,10 @@ const inicio = dia(C.INICIO), antes = HOJE < inicio;
 $("inicio-texto").textContent = antes ? `Assinando agora, a sua primeira manhã é ${inicio.toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}.` : "Assinando hoje, a sua primeira manhã é amanhã, às 6h.";
 
 $("calendario").replaceChildren(...["seg", "ter", "qua", "qui", "sex", "sáb", "dom"].map(d => el("small", { textContent: d })), ...Array.from({ length: 21 }, (_, i) => el("b", { textContent: i + 4 })));
-const TITULO_DIA = ["A misericórdia antes dos planos", "Falar com Deus e esperar", "Um lugar para orar no dia cheio", "Os planos são nossos, os passos são dele", "Contar os dias com sabedoria", "Eu e a minha casa", "O trabalho que ninguém vê"];
-$("dias").replaceChildren(...DIAS.map((d, i) => el("li", {}, el("b", { textContent: i + 1 }), el("span", {}, TITULO_DIA[i], el("small", { textContent: d.ref })))), el("li", { textContent: "E mais 14 manhãs, até 24 de janeiro." }));
+// Só os títulos da primeira semana. As mensagens completas ficam no servidor, para quem assina.
+const SEMANA_1 = [["A misericórdia antes dos planos", "Lamentações 3:22-23"], ["Falar com Deus e esperar", "Salmo 5:3"], ["Um lugar para orar no dia cheio", "Marcos 1:35"], ["Os planos são nossos, os passos são dele", "Provérbios 16:9"],
+  ["Contar os dias com sabedoria", "Salmo 90:12"], ["Eu e a minha casa", "Josué 24:15"], ["O trabalho que ninguém vê", "Colossenses 3:23"]];
+$("dias").replaceChildren(...SEMANA_1.map(([titulo, ref], i) => el("li", {}, el("b", { textContent: i + 1 }), el("span", {}, titulo, el("small", { textContent: ref })))), el("li", { textContent: "E mais 14 manhãs, até 24 de janeiro." }));
 
 /* ---------- amostra grátis ---------- */
 let tema = null, ocupado = false;

@@ -1,38 +1,6 @@
 // Textos fixos do Cada Manhã, escritos à mão. {nome} vira o primeiro nome da pessoa.
-// Servem para três coisas: a mensagem que já vem pronta de manhã, a resposta de quem só toca
-// num tema, e a reserva quando a IA falha. Precisam de revisão pastoral antes do lançamento.
-
-// Propósito do mês: 21 dias para consagrar o ano (4 a 24 de janeiro de 2027). O protótipo tem 7 dias.
-window.DIAS = [
-  { ref: "Lamentações 3:22-23",
-    reflexao: "Quem escreveu isso estava olhando para uma cidade destruída. Não era um dia bom, nem um começo bonito. Mesmo assim, ele reparou numa coisa: a misericórdia de Deus tinha chegado de novo, junto com a manhã. O ano vira uma vez só. Isso aqui acontece todo dia, inclusive nos que começam mal.",
-    passo: "Antes de abrir as mensagens do celular, diga em voz alta uma coisa que você quer entregar a Deus neste ano.",
-    oracao: "Senhor, sou eu, {nome}. Eu te agradeço porque a tua misericórdia já estava aqui quando eu acordei. Recebe este ano, começando por este dia. Amém." },
-  { ref: "Salmo 5:3",
-    reflexao: "Davi fazia duas coisas de manhã: falava e esperava. A segunda parte é a que a gente costuma pular. Entregamos o pedido e já saímos correndo para resolver sozinhos. Esperar não é ficar parado. É seguir o dia de olhos abertos, sabendo que alguém ouviu.",
-    passo: "Faça um pedido só, o mais importante de hoje. Depois fique um minuto em silêncio.",
-    oracao: "Senhor, de manhã tu ouves a minha voz. Este é o meu pedido de hoje, e eu deixo com o Senhor. Ensina {nome} a esperar sem desistir. Amém." },
-  { ref: "Marcos 1:35",
-    reflexao: "Na véspera, a cidade inteira tinha batido à porta de Jesus com doentes e problemas. No dia seguinte todos procurariam por ele de novo. No meio disso, ele achou um pedaço de madrugada para orar. Se até Jesus separou esse tempo num dia cheio, ele não é luxo de quem tem a agenda vazia.",
-    passo: "Escolha o seu lugar de oração para as próximas manhãs: a cozinha, a varanda, o ponto de ônibus.",
-    oracao: "Pai, o dia já vem cheio. Antes que todos me chamem, eu quero te ouvir. Guarda este pedacinho da manhã para {nome} e para o Senhor. Amém." },
-  { ref: "Provérbios 16:9",
-    reflexao: "Planejar é bom, e a Bíblia não reclama de quem planeja. Ela só lembra que o plano é nosso e o passo é de Deus. Isso tira um peso: se o caminho mudar no meio do ano, não quer dizer que tudo deu errado. Pode ser só uma curva que não estava no seu papel.",
-    passo: "Escreva um plano deste ano e, ao lado dele, a frase: \"Senhor, dirige os meus passos\".",
-    oracao: "Senhor, estes são os planos de {nome}. Alguns são grandes, outros são simples. Dirige os meus passos, também quando o caminho mudar. Amém." },
-  { ref: "Salmo 90:12",
-    reflexao: "Contar os dias não é ter pressa. É perceber que cada um deles vale. Moisés não pediu mais tempo: pediu um coração sábio para usar o tempo que tinha. Muita coisa que parece urgente hoje não vai fazer falta em dezembro. E uma conversa de dez minutos com alguém pode fazer.",
-    passo: "Dê dez minutos do seu dia para uma pessoa, sem o celular na mão.",
-    oracao: "Senhor, ensina {nome} a contar os dias. Mostra o que é importante de verdade e me dá coragem para deixar o resto esperar. Amém." },
-  { ref: "Josué 24:15",
-    reflexao: "Josué não disse que a casa dele era perfeita. Disse a quem ela ia servir. É uma decisão, e decisão se renova: na mesa, no jeito de falar, no perdão pedido depois da briga. Ninguém serve a Deus em casa por um dia de festa. É nos dias comuns.",
-    passo: "Ore hoje pelo nome de cada pessoa que mora com você, ou da família que está longe.",
-    oracao: "Senhor, {nome} e esta casa são teus. Cuida de cada um pelo nome. Que a paz comece por mim. Amém." },
-  { ref: "Colossenses 3:23",
-    reflexao: "Paulo escreveu isso para gente que fazia trabalho pesado e sem reconhecimento. Lavar, carregar, servir. Ele não disse que o trabalho era pequeno: disse para quem ele estava sendo feito. A louça de hoje, a planilha, a faxina, o cuidado com alguém. Deus vê o que ninguém agradece.",
-    passo: "Escolha a tarefa mais chata do dia e faça essa primeiro, como quem faz para o Senhor.",
-    oracao: "Senhor, recebe o trabalho de {nome}, também a parte que ninguém vê. Dá força para as minhas mãos e alegria para o meu coração. Amém." },
-];
+// Servem para duas coisas: a resposta de quem só toca num tema e a reserva quando a IA falha.
+// As mensagens prontas de cada manhã ficam em dias.js. Tudo precisa de revisão pastoral antes do lançamento.
 
 // Temas que a pessoa pode só tocar. "pistas" ajudam a achar o tema quando a IA não está disponível.
 window.TEMAS = [
@@ -85,7 +53,7 @@ window.TEMA_GERAL = { id: "geral", nome: "Sem tema", ref: "Romanos 8:26",
 // Desabafo grave: não passa pela IA. Texto para revisar também com profissional de saúde mental.
 window.CUIDADO = {
   crise: {
-    pistas: /\b(me matar|suicid\w*|tirar (a )?minha (propria )?vida|acabar com (a )?minha vida|nao quero (mais )?(viver|existir|estar viv[oa])|(quero|queria|vontade de) morrer(?! de (rir|vergonha|calor|medo|saudade|fome|amores|cansaco|frio))|queria estar mort[oa]|melhor (se eu )?(morrer|morresse)|sumir (do mundo|para sempre)|me cortar|me machucar|desistir da vida|nao vale a pena viver)\b/,
+    pistas: /\b(me matar(?! de (trabalhar|estudar|rir|tanto|correr))|suicid\w*|tirar (a )?minha (propria )?vida|acabar com (a )?minha vida|nao quero (mais )?(viver|existir|estar viv[oa])|(quero|queria|vontade de) morrer(?! de (rir|vergonha|calor|medo|saudade|fome|amores|cansaco|frio))|queria estar mort[oa]|melhor (se eu )?(morrer|morresse)|sumir (do mundo|para sempre)|me cortar|me machucar|desistir da vida|nao vale a pena viver|(nao (aguento|suporto|consigo) mais|cansei de|cansad[oa] de|desisti de|(sem |nao (tenho|vejo|acho|encontro|sinto) (mais )?|perdi (o |a )?)(nenhum |nenhuma )?(motivos?|razao|razoes|sentido|vontade|graca)( nenhuma?)? (de|em|pra|para)) (viver|existir)(?! (com|sem|longe|perto|nessa|nesta|aqui|de|em|na|no|bem|melhor|\w+ndo)\b)|(penso|pensei|pensando|pensado) em (morrer|me matar)|(dar|por) (um )?fim (na|a|em) (minha|propria) vida|nao queria (mais )?(viver|existir|ter nascido|acordar mais)|(pra|para) que viver)\b/,
     titulo: "Antes da oração, fale com alguém agora",
     texto: "O que você escreveu é importante, e você não precisa atravessar isso sem companhia. Tem gente pronta para ouvir neste momento, sem julgar.",
     contatos: [["188", "CVV", "Ligação gratuita, 24 horas, em todo o Brasil. Também por chat em cvv.org.br."],

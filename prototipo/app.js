@@ -41,7 +41,7 @@ const comNome = t => t.replaceAll("{nome}", E.nome);
 const entradaHoje = () => E.entradas.findLast(e => e.dia === E.dia);
 const mensagemDoDia = () => {
   const m = DIAS[E.dia % DIAS.length];
-  return { ...m, v: porRef.get(m.ref).id, sobre: `21 dias para consagrar o ano: dia ${E.dia % 21 + 1}` };
+  return { ...m, v: porRef.get(m.ref).id, sobre: sobreODia(E.dia % DIAS.length) };
 };
 const doTema = (t, extra) => ({ v: porRef.get(t.ref).id, reflexao: comNome(t.reflexao), passo: comNome(t.passo), oracao: comNome(t.oracao), ...extra });
 
