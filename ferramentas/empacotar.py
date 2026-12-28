@@ -4,7 +4,7 @@ import pathlib, re, subprocess, zipfile
 
 RAIZ = pathlib.Path(__file__).resolve().parents[1]
 SAIDA = RAIZ / "entrega"
-SERVIDOR = ["servidor/manha.py", "servidor/manha_textos.json", "servidor/instalar_ganchos.py", "servidor/teste_manha.py"]
+SERVIDOR = ["servidor/manha.py", "servidor/manha_textos.json", "servidor/instalar_ganchos.py", "servidor/teste_manha.py", "servidor/instalar.sh"]
 FORA_DO_SITE = {"prompt.js"}  # só carrega dentro do claude.ai; o servidor já tem as instruções da IA
 
 subprocess.run(["node", str(RAIZ / "ferramentas/exportar_textos.js"), "--conferir"], check=True)  # textos do servidor em dia com os do site

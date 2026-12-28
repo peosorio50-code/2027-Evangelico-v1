@@ -7,10 +7,10 @@ Devocional diário por assinatura para o público evangélico. A pessoa escreve 
 | Arquivo | O que tem |
 |---|---|
 | `index.html`, `estilo.css`, `app.js` | A tela: mensagem do dia, campo de escrita, caderno de orações e painel de testes |
-| `dias.js` | As 28 manhãs prontas, escritas à mão: 21 do propósito de janeiro e 7 de gratidão |
+| `dias.js` | As 56 manhãs prontas, escritas à mão: 21 para consagrar o ano, 7 de gratidão e 28 para aprender a orar |
 | `textos.js` | 10 temas, 1 geral, as respostas de cuidado e o filtro que reconhece crise e violência |
 | `prompt.js` | As instruções para a IA e a conferência do que ela devolve |
-| `versiculos.js` | Banco de 78 versículos. Gerado, não editar à mão |
+| `versiculos.js` | Banco de 103 versículos: 78 que a IA pode escolher e 25 só das manhãs prontas. Gerado, não editar à mão |
 
 A IA de verdade só responde dentro do claude.ai. Abrindo o arquivo direto no navegador, a página usa os textos escritos à mão.
 
@@ -41,6 +41,9 @@ Um módulo para o servidor que já atende os outros produtos (FastAPI + SQLite).
 | `manha_textos.json` | Os textos, os versículos e as instruções da IA. Gerado de `prototipo/`, não editar à mão |
 | `instalar_ganchos.py` | Liga o módulo ao `servidor.py` que já está no ar, sem trocar o arquivo |
 | `teste_manha.py` | Teste de ponta a ponta com uma cópia do `servidor.py` |
+| `instalar.sh` | Instala ou atualiza tudo na VPS com um comando, e desfaz sozinho se o servidor não voltar |
+
+Respostas prontas para clientes: [`docs/ATENDIMENTO.md`](docs/ATENDIMENTO.md).
 
 Mudou um texto em `prototipo/`? Rode `exportar_textos.js` e `empacotar.py`, e suba os zips de novo.
 
@@ -67,9 +70,9 @@ python3 ferramentas/empacotar.py       # junta tudo em entrega/*.zip
 
 ## Antes de lançar
 
-- Revisão pastoral dos versículos, dos textos e do prompt.
-- Revisão das respostas de cuidado por profissional de saúde mental.
-- Escrever o propósito de fevereiro em `prototipo/dias.js` antes de 1/2/2027. As 28 manhãs prontas acabam em 31/1 para quem começou em 4/1. Depois disso o servidor gira pelos temas.
+- Revisão pastoral dos versículos, dos textos e do prompt: entregar `entrega/revisao-pastoral.pdf`.
+- Revisão das respostas de cuidado por profissional de saúde mental: entregar `entrega/revisao-saude-mental.pdf`. Os dois saem de `node ferramentas/revisao.js`.
+- Escrever o propósito de março em `prototipo/dias.js` antes de 1/3/2027. As 56 manhãs prontas acabam em 28/2 para quem começou em 4/1. Depois disso o servidor gira pelos temas.
 - Ampliar o banco de versículos.
 - Conferir a política de privacidade com quem cuida da parte jurídica.
 - Conferir as correções de digitação feitas na Bíblia Livre (lista `ERROS` em `ferramentas/gerar_versiculos.py`).

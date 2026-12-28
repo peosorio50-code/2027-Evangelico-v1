@@ -10,16 +10,16 @@ do arquivo de origem. Qualquer versículo novo passa por aqui e pela revisão pa
 """
 import json, pathlib, sys
 
-LIVROS = {"Gn": 0, "Ex": 1, "Nm": 3, "Dt": 4, "Js": 5, "Sl": 18, "Pv": 19, "Is": 22, "Lm": 24, "Mq": 32, "Hc": 34,
-          "Mt": 39, "Mc": 40, "Lc": 41, "Jo": 42, "Rm": 44, "1Co": 45, "2Co": 46, "Gl": 47, "Ef": 48, "Fp": 49,
-          "Cl": 50, "1Ts": 51, "2Tm": 54, "Hb": 57, "Tg": 58, "1Pe": 59, "1Jo": 61, "Ap": 65}
-NOMES = {"Gn": "Gênesis", "Ex": "Êxodo", "Nm": "Números", "Dt": "Deuteronômio", "Js": "Josué", "Sl": "Salmo", "Pv": "Provérbios",
+LIVROS = {"Gn": 0, "Ex": 1, "Nm": 3, "Dt": 4, "Js": 5, "1Sm": 8, "1Rs": 10, "Ne": 15, "Sl": 18, "Pv": 19, "Is": 22, "Lm": 24, "Dn": 26, "Mq": 32, "Hc": 34,
+          "Mt": 39, "Mc": 40, "Lc": 41, "Jo": 42, "At": 43, "Rm": 44, "1Co": 45, "2Co": 46, "Gl": 47, "Ef": 48, "Fp": 49,
+          "Cl": 50, "1Ts": 51, "1Tm": 53, "2Tm": 54, "Hb": 57, "Tg": 58, "1Pe": 59, "1Jo": 61, "Ap": 65}
+NOMES = {"Gn": "Gênesis", "Ex": "Êxodo", "Nm": "Números", "Dt": "Deuteronômio", "Js": "Josué", "1Sm": "1 Samuel", "1Rs": "1 Reis", "Ne": "Neemias", "Dn": "Daniel", "At": "Atos", "1Tm": "1 Timóteo", "Sl": "Salmo", "Pv": "Provérbios",
          "Is": "Isaías", "Lm": "Lamentações", "Mq": "Miqueias", "Hc": "Habacuque", "Mt": "Mateus", "Mc": "Marcos", "Lc": "Lucas",
          "Jo": "João", "Rm": "Romanos", "1Co": "1 Coríntios", "2Co": "2 Coríntios", "Gl": "Gálatas", "Ef": "Efésios",
          "Fp": "Filipenses", "Cl": "Colossenses", "1Ts": "1 Tessalonicenses", "2Tm": "2 Timóteo", "Hb": "Hebreus",
          "Tg": "Tiago", "1Pe": "1 Pedro", "1Jo": "1 João", "Ap": "Apocalipse"}
 
-# referência | temas
+# referência | temas. Sem tema: só para as manhãs prontas, a IA não recebe
 LISTA = """
 Lm 3:22-23 | recomeço, manhã, gratidão, culpa
 Sl 90:12 | ano novo, tempo, decisão, propósito
@@ -99,14 +99,46 @@ Js 1:9 | medo, mudança, começo, trabalho novo
 Nm 6:24-26 | filhos, bênção, família, despedida
 Ap 21:4 | luto, dor, esperança
 Dt 31:8 | medo, mudança, solidão, futuro
+Lc 11:1 |
+Mt 6:6 |
+Mt 6:9 |
+Mt 6:10 |
+Mt 6:11 |
+Mt 6:12 |
+Mt 6:13 |
+Mt 14:30 |
+1Sm 1:15 |
+Lc 18:13 |
+Ne 2:4 |
+Mc 10:51 |
+1Rs 3:9 |
+Lc 22:42 |
+Sl 13:1 |
+Dn 6:10 |
+Lc 18:1 |
+Sl 131:2 |
+1Tm 2:1 |
+Cl 1:9 |
+Fp 1:3-4 |
+Tg 5:16 |
+Mt 5:44 |
+At 12:5 |
+Sl 116:1-2 |
 """
 CORTES = {"Sl 121:1-2": ("Cântico dos degraus: ", ""), "Sl 46:1": ("Cântico sobre “Alamote”; para o regente, dos filhos de Coré: ", ""),
           "Sl 127:1": ("Cântico dos degraus, de Salomão: ", ""), "Sl 63:1": ("Salmo de Davi, quando ele estava no deserto de Judá: ", ""),
-          "Sl 119:105": ("Nun:", ""), "Sl 68:19": (" (Selá)", "")}
+          "Sl 119:105": ("Nun:", ""), "Sl 68:19": (" (Selá)", ""),
+          "Sl 13:1": ("Salmo de Davi, para o regente: ", ""), "Ne 2:4": ("Deus dos céus,", "Deus dos céus.")}
 TRECHOS = {"Js 24:15": "eu e minha casa serviremos ao SENHOR.",
-           "Fp 3:13-14": "uma coisa faço: esqueço as coisas que ficam para trás, e avanço para as que estão adiante"}
+           "Fp 3:13-14": "uma coisa faço: esqueço as coisas que ficam para trás, e avanço para as que estão adiante",
+           "Lc 11:1": "Senhor, ensina-nos a orar", "Mt 6:6": "quando orares, entra em teu quarto, fecha tua porta, e ora a teu Pai, que está em segredo",
+           "Mt 6:9": "Pai nosso, que estás nos céus, santificado seja o teu nome.", "1Sm 1:15": "tenho derramado minha alma diante do SENHOR.",
+           "Lc 18:13": "Ó Deus, tem misericórdia de mim, que sou pecador.", "1Rs 3:9": "Dá, pois a teu servo coração dócil para julgar a teu povo, para discernir entre o bom e o mau",
+           "Lc 22:42": "Pai, se tu quiseres, passa este copo de mim; porém não se faça minha vontade, mas a tua.",
+           "Dn 6:10": "punha-se de joelhos três vezes ao dia, e orava, e confessava diante de seu Deus, assim como costumava fazer antes.",
+           "Lc 18:1": "Jesus lhes disse também uma parábola sobre o dever de sempre orar, e nunca se cansar.", "Cl 1:9": "não paramos de orar por vós", "Tg 5:16": "orai uns pelos outros"}
 ERROS = {"Sl 90:12": ("Ensina -nos", "Ensina-nos"), "Sl 34:18": ("e sava os", "e salva os"), "Sl 32:8": ("e de ensinarei", "e te ensinarei"),
-         "Pv 3:5-6": ("em todas os teus", "em todos os teus"), "Jo 14:27": ("dá- la", "dá-la")}
+         "Pv 3:5-6": ("em todas os teus", "em todos os teus"), "Jo 14:27": ("dá- la", "dá-la"), "Mc 10:51": ("Jesus, lhe", "Jesus lhe")}
 
 
 def main(caminho):

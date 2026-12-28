@@ -35,7 +35,7 @@ Passo: "Mande uma mensagem curta para ele, sem falar de resultado: só que você
 Oração: "Senhor, amanhã o meu filho vai fazer essa prova. Dá a ele calma, memória e sono bom esta noite. Guarda também o coração de Ana, que não consegue parar de pensar. O resultado eu deixo contigo. Amém."
 
 Lista de versículos (número | referência | texto | temas)
-${versiculos.map(v => `${v.id} | ${v.ref} | ${v.texto} | ${v.temas}`).join("\n")}
+${versiculos.filter(v => v.temas).map(v => `${v.id} | ${v.ref} | ${v.texto} | ${v.temas}`).join("\n")}
 
 Responda só com um objeto JSON, com as chaves nesta ordem:
 {"cuidado": "nenhum", "versiculo": 0, "reflexao": "50 a 75 palavras, um parágrafo", "passo": "uma frase, algo pequeno que dá para fazer hoje", "oracao": "35 a 60 palavras, em primeira pessoa, com o nome dela ou das pessoas que ela citou, terminando com Amém.", "lembrete": {"resumo": "", "pergunta": "", "dias": 1}}

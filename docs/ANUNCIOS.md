@@ -118,3 +118,39 @@ cd /opt/mapadaalma && ./venv/bin/python manha.py funil
 > A mensagem para o que você escreve é preparada por inteligência artificial. O versículo sai sempre de uma lista fixa da Bíblia Livre, nunca é escrito por ela.
 >
 > Funciona no navegador do celular, sem baixar aplicativo. Cancele quando quiser. Material devocional cristão, sem ligação com nenhuma igreja: não substitui a Bíblia aberta, o culto nem a conversa com o pastor.
+
+## 7. Convite para quem já é cliente
+
+É a venda mais barata do lançamento, e serve de teste antes do anúncio. Regras:
+
+- Só para quem comprou da marca **evangélica**. Nunca para a lista da marca católica.
+- Diga de onde a pessoa conhece vocês e ofereça a saída. Quem pedir para sair, sai na hora.
+- Mande em lotes de até 100 por dia, por causa do limite da Resend e para não queimar o domínio que entrega os produtos.
+- Um e-mail e, no máximo, um lembrete. No WhatsApp, só para quem já conversou com vocês por lá.
+
+**E-mail.** Assunto: `Uma oração para começar o dia 4`
+
+> Oi, NOME!
+>
+> Você comprou o PRODUTO com a gente, e por isso estou escrevendo.
+>
+> Dia 4 de janeiro começa o Cada Manhã. Todo dia, às 6h, chega no seu e-mail um versículo, uma reflexão curta e uma oração. Se quiser, você escreve uma linha sobre o seu dia, e a oração vem para aquilo.
+>
+> Janeiro abre com 21 dias para consagrar o ano. Custa R$ 19,90 por mês, e você cancela quando quiser.
+>
+> Dá para experimentar antes, sem pagar: escreva uma linha e veja a oração que chega.
+>
+> https://manha.meuversiculo.online/?utm_source=email&utm_medium=clientes&utm_content=convite-email
+>
+> Um abraço,
+> SEU NOME
+>
+> Não quer mais receber os nossos convites? Responda "sair".
+
+**WhatsApp:**
+
+> Oi, NOME! Aqui é SEU NOME, do PRODUTO. Dia 4 começa o Cada Manhã: uma mensagem com versículo e oração todo dia às 6h, e você pode escrever uma linha para a oração ser sobre o seu dia. Dá para experimentar de graça aqui: https://manha.meuversiculo.online/?utm_source=whatsapp&utm_medium=clientes&utm_content=convite-whats
+>
+> Se não quiser receber convites, é só me dizer.
+
+Depois de 4/1, troque a primeira frase por "O Cada Manhã já começou, e você começa do dia 1 na manhã seguinte à assinatura".
