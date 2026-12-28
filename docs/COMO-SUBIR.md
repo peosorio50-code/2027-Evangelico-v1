@@ -59,19 +59,35 @@ Quer testar antes de ligar o domínio? Use o endereço `https://cada-manha.pages
 
 ## Parte 3: Kiwify
 
-1. Crie o produto como **assinatura**, com o nome **`Cada Manhã`**. O servidor separa as vendas por esse nome, então ele precisa aparecer inteiro. Não ponha "2027" no nome: esse número é de outro produto.
-2. Dois planos: **mensal R$ 19,90** e **anual R$ 127**.
-   Imagem do produto, banners e descrição prontos: pasta `kiwify` do zip dos criativos e a parte 6 do [`ANUNCIOS.md`](ANUNCIOS.md).
-3. Garantia: **15 dias**, igual ao site. Se a Kiwify não deixar, avise o Claude para mudar o site.
-4. Página de obrigado: `https://manha.meuversiculo.online/obrigado`
-5. Webhook: a mesma URL dos outros produtos (`https://api.mapadaalma.online/webhook/kiwify/<segredo>`), só para o Cada Manhã, com **todos os eventos**, inclusive os de assinatura (renovada, atrasada, cancelada).
-6. O webhook novo tem um token. No `.env`, acrescente uma vírgula e o token no fim da linha `KIWIFY_TOKEN`, sem espaço, e reinicie (**VPS**):
+Caminhos conferidos na central de ajuda da Kiwify em 28/12/2026. Textos, imagem e banners estão na parte 6 do [`ANUNCIOS.md`](ANUNCIOS.md) e na pasta `kiwify` do zip dos criativos.
+
+1. **Produtos → Criar produto.** Duas escolhas não podem ser mudadas depois:
+   - pagamento: **Assinatura recorrente**;
+   - entrega: **área de membros externa**. A Kiwify só cobra e avisa o nosso servidor.
+2. **Dados do produto:**
+   - nome: **`Cada Manhã`**. O servidor separa as vendas por esse nome. Não ponha "2027": esse número é de outro produto;
+   - descrição: a da parte 6 do `ANUNCIOS.md`;
+   - site: `https://manha.meuversiculo.online`.
+3. **Adicionar plano**, duas vezes. Deixe os dois sem número fixo de cobranças:
+   - `Mensal`, frequência mensal, **R$ 19,90**;
+   - `Anual`, frequência anual, **R$ 127**. Pode liberar o parcelamento.
+4. **Aba Configurações:** imagem do produto, banners, garantia de **15 dias** e, em **Pixels de conversão**, o pixel da marca evangélica. Deixe o **Pix Automático ligado**, como já vem: a pessoa autoriza uma vez, e as renovações saem sozinhas.
+   A Kiwify devolve sozinha só até 7 dias. Do 8º ao 15º, quem clica em reembolsar são vocês, no painel. Se não houver campo para mudar a garantia, deixe 7 lá: a promessa de 15 do site continua valendo, cumprida à mão.
+5. **Página de obrigado:** `https://manha.meuversiculo.online/obrigado`, no mesmo campo que vocês usaram nos outros produtos.
+6. **Apps → Webhooks → Criar Webhook**, só para o Cada Manhã, com **todos os eventos** marcados, inclusive os três de assinatura (renovada, atrasada, cancelada). A URL é a mesma dos outros produtos: `https://api.mapadaalma.online/webhook/kiwify/<segredo>`.
+7. **Token do webhook novo.** Abra o `.env` na **VPS**, vá até o fim da linha `KIWIFY_TOKEN`, digite uma vírgula e cole o token, sem espaço. Não apague os que já estão lá:
+
+   ```bash
+   nano /opt/mapadaalma/.env
+   ```
+
+   Salve (Ctrl+O, Enter, Ctrl+X) e reinicie:
 
    ```bash
    systemctl restart mapadaalma
    ```
 
-7. Copie os dois links de checkout para o `site/config.js`, gere o zip de novo e suba no Cloudflare (Criar nova implantação).
+8. **Aba Links:** copie os dois links de checkout, o do mensal e o do anual, para o `site/config.js`. Gere o zip de novo e suba no Cloudflare (Criar nova implantação).
 
 ## Parte 4: teste com uma compra de verdade
 
