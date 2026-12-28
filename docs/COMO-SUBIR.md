@@ -111,6 +111,7 @@ Quer testar antes de ligar o domínio? Use o endereço `https://cada-manha.pages
 
 1. Crie o produto como **assinatura**, com o nome **`Cada Manhã`**. O servidor separa as vendas por esse nome, então ele precisa aparecer inteiro. Não ponha "2027" no nome: esse número é de outro produto.
 2. Dois planos: **mensal R$ 19,90** e **anual R$ 127**.
+   Imagem do produto, banners e descrição prontos: pasta `kiwify` do zip dos criativos e o fim do [`ANUNCIOS.md`](ANUNCIOS.md).
 3. Garantia: **15 dias**, igual ao site. Se a Kiwify não deixar, avise o Claude para mudar o site.
 4. Página de obrigado: `https://manha.meuversiculo.online/obrigado`
 5. Webhook: a mesma URL dos outros produtos (`https://api.mapadaalma.online/webhook/kiwify/<segredo>`), só para o Cada Manhã, com **todos os eventos**, inclusive os de assinatura (renovada, atrasada, cancelada).
@@ -139,6 +140,10 @@ Este teste é obrigatório. A Kiwify não publica o formato do aviso de assinatu
 5. Peça o reembolso. O `buscar` tem que mostrar `reembolsado` e `SEM acesso`.
 
 Se alguma data ou plano vier errado, mande para o Claude o arquivo mais novo `webhook-*.json` da pasta de logs, **depois de trocar nome, e-mail, CPF e telefone por letras X**.
+
+## Parte 5: anúncios
+
+Só ligue depois que a Parte 4 passar inteira. O que sobe em cada data, os textos e os links estão no [`ANUNCIOS.md`](ANUNCIOS.md).
 
 ## Antes de ter 100 assinantes
 

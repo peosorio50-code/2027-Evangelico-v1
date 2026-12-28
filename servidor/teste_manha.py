@@ -450,6 +450,13 @@ M._chamar_ia = ia
 M._liberar("eli@teste.com", 1, "Eli")
 confere("OK" in saida(M._diagnostico) and "@" not in saida(M._status).replace("e-mails", "") and "Abriu a página" in saida(M._funil, 7), "diagnóstico, status (sem dado pessoal) e funil")
 confere("TEM acesso" in saida(M._buscar, "eli@teste.com") and "Senhor" in saida(M._experimentar, "dia bom") and "188" in saida(M._experimentar, "quero me matar"), "buscar e experimentar")
+with M.S.db() as c:  # duas pessoas pelo mesmo anúncio, uma assinou; uma pelo outro, com lixo no nome
+    c.executemany("INSERT INTO eventos VALUES(?,?,'manha',?,?)", [(x, e, o, "2027-07-02T10:00:00") for x, e, o in (
+        ("cmfunil000000001", "Entrou", "e1-de-joelhos"), ("cmfunil000000001", "AmostraPronta", "e1-de-joelhos"), ("cmfunil000000001", "CheckoutMensal", "e1-de-joelhos"),
+        ("cmfunil000000002", "Entrou", "e1-de-joelhos"), ("cmfunil000000003", "Entrou", "v1\x1b[31m<b>"))])
+    c.execute("UPDATE manha_assinantes SET ref='cmfunil000000001' WHERE email='eli@teste.com'")
+funil = saida(M._funil, 7); por = {x.split()[0]: x.split()[1:] for x in funil.split("Por anúncio")[1].splitlines()[1:]}
+confere(por.get("e1-de-joelhos") == ["2", "1", "1", "1"] and "\x1b" not in funil and "<" not in funil and "@" not in funil, "funil por anúncio, sem dado pessoal")
 velho = linha("eli@teste.com")["token"]
 saida(M._trocar_link, "eli@teste.com"); post("hoje", 401, t=velho)
 saida(M._apagar, "eli@teste.com"); confere(linha("eli@teste.com"), "apagar com assinatura ativa limpa só o que foi escrito")

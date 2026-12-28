@@ -44,6 +44,18 @@ Um módulo para o servidor que já atende os outros produtos (FastAPI + SQLite).
 
 Mudou um texto em `prototipo/`? Rode `exportar_textos.js` e `empacotar.py`, e suba os zips de novo.
 
+## Criativos (`criativos/`)
+
+Anúncios, vídeos, imagens da Kiwify e a imagem do link (`site/capa.jpg`), desenhados em HTML. Datas, textos e links: [`docs/ANUNCIOS.md`](docs/ANUNCIOS.md).
+
+```
+node criativos/render_estaticos.js     # imagens em entrega/criativos/
+node criativos/render_videos.js        # vídeos 9:16, sem áudio (precisa do ffmpeg)
+python3 ferramentas/empacotar.py       # junta tudo em entrega/*.zip
+```
+
+`tela.png` é a página da assinante fotografada por `tela.js`. Mudou a página? Apague o arquivo e gere de novo.
+
 ## Regras que o código garante
 
 - A IA escolhe o número de um versículo do banco e nunca escreve o texto bíblico.

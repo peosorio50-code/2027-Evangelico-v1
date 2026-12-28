@@ -1,0 +1,12 @@
+/* Cores e letras do Cada Manhã, iguais às do site */
+:root{--ceu1:#86bbe0;--ceu2:#fbd3bd;--ceu3:#fff0c4;--sol:#ffc93a;--azul:#1c3f66;--meio:#35628e;--noite:#12294a;--breu:#0b1730;--telha:#c9502f;--ipe:#ffd23d;--ouro:#ffd75e;--creme:#fffaf0;--parede:#fff6e6;--tinta:#14263f;--claro:#e4eff9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#777;font-family:Figtree,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased}
+.peca{position:relative;overflow:hidden;width:1080px;height:1350px;margin:0 auto 60px;background:var(--creme)}
+.peca.alta{height:1920px}
+h1,h2,.lit{font-family:Literata,Georgia,serif;font-weight:600;letter-spacing:-.018em;line-height:1.06;text-wrap:balance}
+.mao{font-family:"Over the Rainbow",cursive}
+svg{display:block}
+.arte{position:absolute;left:0;top:0;width:100%;height:100%}
+.marca{font:600 40px/1 Literata,Georgia,serif;letter-spacing:-.01em}
+.rot{transform-origin:50% 50%}

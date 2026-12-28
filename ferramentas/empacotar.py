@@ -1,4 +1,4 @@
-"""Gera em entrega/ os dois zips que sobem: o do servidor (VPS) e o do site (Cloudflare Pages).
+"""Gera em entrega/ os zips que sobem: o do servidor (VPS), o do site (Cloudflare Pages) e o dos criativos.
 Uso: python3 ferramentas/empacotar.py"""
 import pathlib, re, subprocess, zipfile
 
@@ -18,6 +18,14 @@ for nome, arquivos in (("atualizacao-servidor-manha.zip", [RAIZ / f for f in SER
             i.compress_type, i.external_attr = zipfile.ZIP_DEFLATED, 0o100644 << 16  # o serviço da VPS pode rodar com outro usuário: precisa conseguir ler
             z.writestr(i, f.read_bytes())
     print(f"entrega/{nome}: {len(arquivos)} arquivos, {(SAIDA / nome).stat().st_size // 1024} KB")
+criativos = SAIDA / "criativos"  # feito por criativos/render_estaticos.js e render_videos.js
+if criativos.is_dir():
+    with zipfile.ZipFile(SAIDA / "criativos-cada-manha.zip", "w", zipfile.ZIP_STORED) as z:  # imagem e vídeo já vêm comprimidos
+        pecas = sorted(f for f in criativos.rglob("*") if f.suffix in (".png", ".mp4"))
+        for f in pecas:
+            z.write(f, f.relative_to(criativos))
+        z.write(RAIZ / "docs/ANUNCIOS.md", "ANUNCIOS.md")
+    print(f"entrega/criativos-cada-manha.zip: {len(pecas)} peças, {(SAIDA / 'criativos-cada-manha.zip').stat().st_size / 1e6:.1f} MB")
 cfg = (RAIZ / "site/config.js").read_text(encoding="utf-8")
 for campo in ("CHECKOUT_MENSAL", "CHECKOUT_ANUAL", "PIXEL"):
     if re.search(rf'{campo}: ""', cfg):

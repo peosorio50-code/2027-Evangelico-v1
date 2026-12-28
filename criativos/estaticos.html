@@ -1,0 +1,158 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cada Manhã: criativos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600;7..72,700&family=Over+the+Rainbow&display=swap">
+<link rel="stylesheet" href="base.css">
+<style>
+.t{position:absolute;left:84px;right:84px}
+.pe{position:absolute;left:84px;right:84px;bottom:64px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;font-size:36px;line-height:1.3;font-weight:500}
+.pe .marca{flex:none}
+/* e1 */
+#e1 h1{font-size:112px}#e1 h1 b{display:block;font-weight:600;font-size:136px;margin-top:26px}
+#e1 .pe{color:#fff}
+#e1.alta .t{top:270px}#e1.alta .pe{bottom:auto;top:858px;color:var(--tinta);flex-direction:column;align-items:flex-start;gap:26px;font-size:42px}
+/* e2 */
+#e2{background:var(--azul)}
+.folha{position:absolute;left:96px;top:74px;width:888px;height:900px;background:linear-gradient(transparent 118px,#c5d8ea 118px,#c5d8ea 121px,transparent 121px) 0 62px/100% 121px,#fffdf6;transform:rotate(-2.2deg);box-shadow:0 26px 60px #0b173080;padding:64px 60px 0 146px}
+.folha::before{content:"";position:absolute;left:108px;top:0;bottom:0;width:3px;background:#e9a08c}
+.folha p{font-size:70px;line-height:121px;height:121px;color:#23408e;-webkit-text-stroke:1.6px #23408e;white-space:nowrap}
+.folha p.tit{color:#b03a20;-webkit-text-stroke-color:#b03a20}
+.folha p mark{background:none;color:inherit;position:relative;z-index:0}
+.folha p mark::before{content:"";position:absolute;z-index:-1;left:-22px;right:-26px;top:24px;height:78px;background:#ffd23d;transform:rotate(-1.2deg) skewX(-8deg);border-radius:8px 20px 12px 26px}
+#e2 h2{color:#fff;font-size:84px}
+/* e3 */
+#e3{background:var(--creme)}
+#e3 h1{font-size:98px;text-align:center;white-space:nowrap}
+.quatro{position:absolute;left:60px;right:60px;top:236px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.quatro div{position:relative;height:448px;border-radius:26px;overflow:hidden}
+.quatro b{position:absolute;left:30px;bottom:24px;font:600 50px/1 Literata,serif;letter-spacing:-.01em}
+.quatro i{position:absolute;left:28px;top:24px;font:600 44px/1 Literata,serif;font-style:normal}
+.quatro svg{position:absolute;inset:0;width:100%;height:100%}
+#e3 .pe{bottom:52px;color:var(--tinta)}
+#e3.alta .quatro{top:430px}#e3.alta .t{top:280px;left:40px;right:40px}#e3.alta .pe{bottom:auto;top:1396px}
+/* e4 */
+#e4{background:linear-gradient(#0b1730,#1c3f66 60%,#35628e)}
+#e4 h1{color:#fff;font-size:100px}
+.mes{position:absolute;left:60px;right:60px;top:470px;display:grid;grid-template-columns:repeat(7,1fr);gap:12px}
+.mes span{height:46px;text-align:center;color:#b9cfe6;font-size:30px;font-weight:500}
+.mes b{position:relative;height:126px;border-radius:14px;overflow:hidden;font:600 36px/1 Literata,serif;padding:14px 14px;color:#fff}
+.mes b.fora{color:#6f8fb1;height:62px;padding:12px 14px;font-weight:500;font-size:32px}
+.mes b u{position:absolute;left:50%;width:74px;height:74px;margin-left:-37px;border-radius:50%;background:#ffc93a;box-shadow:0 0 0 16px #ffc93a38}
+.mes b em{position:relative;font-style:normal}
+.mes.solto{top:560px;gap:14px}.mes.solto b{height:150px}#e4 .pe{color:#fff}
+/* e5 */
+#e5{background:var(--ouro)}
+#e5 h1{font-size:79px;color:#1b2740}
+#e5 ol{position:absolute;left:84px;right:84px;top:300px;list-style:none;border-top:3px solid #1b2740}
+#e5 li{display:grid;grid-template-columns:78px 1fr auto;align-items:baseline;border-bottom:3px solid #1b274026;padding:32px 0 31px;font:600 38px/1.15 Literata,serif;color:#1b2740;letter-spacing:-.01em}
+#e5 li small{font:500 28px/1 Figtree,sans-serif;letter-spacing:0;color:#5a4a1c}
+#e5 .pe{color:#1b2740}
+/* e6 */
+#e6{background:#fff}
+#e6 .escreve{position:absolute;left:0;right:0;top:0;height:500px;padding:78px 84px 0}
+.rotulo{font-size:36px;font-weight:600;color:var(--meio);margin-bottom:26px}
+#e6 .escreve p.linha{font-size:72px;line-height:1.24;font-weight:500;letter-spacing:-.015em}
+.cursor{display:inline-block;width:7px;height:76px;background:var(--telha);vertical-align:-14px;margin-left:8px}
+#e6 .recebe{position:absolute;left:0;right:0;top:500px;bottom:0;background:var(--ouro);padding:60px 84px 0;color:#1b2740}
+#e6 .recebe .rotulo{color:#6b5310}
+#e6 .recebe p.lit{font-size:68px;line-height:1.28;font-weight:500;letter-spacing:-.012em}
+#e6 .pe{color:#1b2740}
+#e6.alta .escreve{height:720px;padding-top:290px}#e6.alta .recebe{top:720px}#e6.alta .pe{bottom:auto;top:1396px}
+/* e7 */
+#e7{background:var(--creme)}
+#e7 h1{font-size:112px}
+.temas{position:absolute;left:0;right:0;top:366px;height:786px;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr}
+.temas div{padding:40px 44px 0 84px;position:relative}.temas div:nth-child(even){padding-left:48px}
+.temas b{display:block;font:600 60px/1.02 Literata,serif;letter-spacing:-.02em}
+.temas small{position:absolute;bottom:34px;font-size:31px;font-weight:500}
+#e7.alta .t{top:280px}#e7.alta .temas{top:570px;height:780px}#e7.alta .pe{bottom:auto;top:1396px}
+/* e8 */
+#e8 .cartao{position:absolute;left:84px;right:84px;top:96px;background:#fff;border-radius:30px;padding:54px 56px 58px;box-shadow:0 24px 70px #12294a38}
+#e8 .cartao p{font-size:44px;line-height:1.34;font-weight:500}#e8 .cartao p.q{font-size:32px;color:#4c5f7a;margin-bottom:26px}
+#e8 .cartao h1{font-size:172px;margin:34px 0 46px;letter-spacing:-.04em;white-space:nowrap}
+#e8 .cartao ul{list-style:none;display:grid;gap:0;border-top:3px solid var(--claro)}
+#e8 .cartao li{font-size:44px;font-weight:600;color:var(--azul);padding:21px 0;border-bottom:3px solid var(--claro)}#e8 li:last-child{border:0;padding-bottom:0}
+#e8 .pe{color:#fff}
+/* e9 */
+#e9{background:#d6e6f3}
+#e9 header{height:148px;background:var(--azul);color:#fff;display:flex;align-items:center;gap:28px;padding:0 48px;font-size:46px;font-weight:600}
+#e9 header i{width:84px;height:84px;border-radius:50%;background:var(--ipe);color:var(--tinta);display:grid;place-items:center;font:600 44px/1 Literata,serif;font-style:normal}
+.papo{padding:38px 44px;display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.papo p{max-width:790px;padding:24px 32px 26px;border-radius:30px 30px 30px 8px;background:#fff;font-size:42px;line-height:1.3}
+.papo p.eu{align-self:flex-end;background:#bfe0c8;border-radius:30px 30px 8px 30px}
+.papo p.ora{font:500 43px/1.36 Literata,serif;background:var(--ouro)}
+#e9 .fim{position:absolute;left:0;right:0;bottom:0;background:var(--azul);color:#fff;padding:44px 48px 50px}
+#e9 .fim h2{font-size:66px;margin-bottom:16px}#e9 .fim p{font-size:32px;display:flex;justify-content:space-between;color:#cfe0f0}
+/* e10 */
+#e10 .fone{position:absolute;right:64px;top:92px;width:470px;height:1010px;border-radius:64px;background:#0b1730;padding:15px;box-shadow:0 34px 80px #12294a66}
+#e10 .fone img{width:440px;height:980px;object-fit:cover;object-position:top;border-radius:50px;display:block}
+#e10 .lado{position:absolute;left:72px;top:100px;width:440px}
+#e10 h1{font-size:98px}
+#e10 ul{list-style:none;margin-top:44px;display:grid;gap:26px}#e10 li{font-size:36px;line-height:1.28;font-weight:500}
+#e10 .preco{position:absolute;left:72px;right:72px;bottom:52px;color:#fff;display:flex;align-items:flex-end;justify-content:space-between;font-size:34px;font-weight:500}
+#e10 .preco b{font:600 128px/.9 Literata,serif;letter-spacing:-.03em}#e10 .preco span{line-height:1.3}
+</style></head><body><script src="arte.js"></script><script>
+const P = (id, html, alta) => document.write(`<section class="peca${alta ? " alta" : ""}" id="${id}${alta ? "" : ""}">${html}</section>`);
+const alta = new URLSearchParams(location.search).has("alta"), H = alta ? 1920 : 1350;
+const fase2 = new URLSearchParams(location.search).has("fase2");   // depois de 4/1: sem a data de início
+const chao = (y, cor = "#1c3f66") => `<path d="M0 ${y + 14} C200 ${y - 10} 380 ${y + 26} 580 ${y + 12} S910 ${y - 6} 1080 ${y + 16} V${H} H0Z" fill="${cor}"/>`;
+const paisagem = (x = "") => svg(1080, H, `<rect width="1080" height="${H}" fill="url(#gCeu)"/>${x}`);
+
+// 1. joelhos
+P("e1", paisagem(alta ? `${sol(800, 1290, 112)}${morros(1240, H)}${ipe("translate(140 465) scale(1.78)")}${casa("translate(-10 361) scale(1.95)")}${chao(1650)}` : `${sol(772, 830, 96)}${morros(800, H)}${ipe("translate(214 156) scale(1.48)")}${casa("translate(14 46) scale(1.66)")}${chao(1150)}`)
+  + `<div class="t" style="${alta ? "" : "top:82px"}"><h1>Não comece 2027 com o pé direito.<b>Comece de joelhos.</b></h1></div><div class="pe"><span>21 manhãs de oração a partir<br>de 4 de janeiro, às 6h.</span><span class="marca">Cada Manhã</span></div>`, alta);
+
+// 2. lista de planos
+P("e2", `<div class="folha mao"><p class="tit">Planos pra 2027</p><p>organizar as contas</p><p>viajar com as crianças</p><p>ler seis livros</p><p>visitar mais a mãe</p><p><mark>orar todo dia</mark></p></div>
+  <div class="t" style="top:1022px"><h2>Com esse último,<br>o Cada Manhã ajuda.</h2></div><div class="pe" style="color:#cfe0f0"><span>${fase2 ? "21 manhãs para consagrar o ano, às 6h, no e-mail." : "21 manhãs a partir de 4 de janeiro, às 6h, no e-mail."}</span></div>`);
+
+// 3. quatro jeitos
+const lentilha = `<svg viewBox="0 0 470 448"><rect width="470" height="448" fill="#e4eff9"/><ellipse cx="240" cy="334" rx="150" ry="16" fill="#1c3f6626"/>
+  <g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"><path d="M196 104c-16-20 14-32 0-54M244 96c-16-20 14-32 0-54M292 104c-16-20 14-32 0-54"/></g>
+  <ellipse cx="240" cy="178" rx="142" ry="42" fill="#5b3422"/>${Array.from({ length: 46 }, (_, i) => { const a = i * 2.4, r = Math.sqrt(i / 46); return `<ellipse cx="${(240 + Math.cos(a) * r * 124).toFixed(1)}" cy="${(172 + Math.sin(a) * r * 30).toFixed(1)}" rx="13" ry="8.5" fill="${["#8a5230", "#a96a3c", "#74432a"][i % 3]}"/>`; }).join("")}
+  <path d="M90 178 C92 270 150 330 240 330 S388 270 390 178 C384 206 320 222 240 222 S96 206 90 178Z" fill="#c9502f"/><path d="M90 178 C96 206 160 222 240 222 S384 206 390 178 L388 196 C376 224 312 238 240 238 S104 224 92 196Z" fill="#e87a50"/></svg>`;
+const roma = `<svg viewBox="0 0 470 448"><rect width="470" height="448" fill="#fbd3bd"/><ellipse cx="246" cy="332" rx="140" ry="15" fill="#1c3f6622"/>
+  <path d="M196 76 L206 44 L224 66 L240 36 L256 66 L276 44 L284 78Z" fill="#8f2417"/><circle cx="240" cy="200" r="130" fill="#b9321f"/><path d="M240 92 C312 92 350 146 346 204 C342 266 298 308 240 308 C182 308 138 266 134 204 C130 146 168 92 240 92Z" fill="#ffe9c9"/>
+  ${[[196, 150], [240, 138], [284, 152], [172, 192], [214, 184], [262, 184], [308, 194], [184, 234], [228, 226], [270, 230], [206, 270], [250, 274], [293, 268], [313, 236]].map(([x, y], i) => `<path d="M${x} ${y - 21} C${x + 21} ${y - 13} ${x + 19} ${y + 17} ${x} ${y + 19} C${x - 19} ${y + 17} ${x - 21} ${y - 13} ${x} ${y - 21}Z" fill="${i % 3 ? "#c9281c" : "#e2483a"}"/><circle cx="${x - 5}" cy="${y - 7}" r="4" fill="#ffb8a4"/>`).join("")}</svg>`;
+const pedireito = `<svg viewBox="0 0 470 448"><rect width="470" height="448" fill="#86bbe0"/><path d="M0 330 H470 V448 H0Z" fill="#6da7d0"/><ellipse cx="262" cy="334" rx="150" ry="13" fill="#1c3f6630"/>
+  <path d="M150 0 H262 L252 214 H168Z" fill="#fff"/><path d="M224 0 H262 L252 214 H226Z" fill="#dfe9f3"/><path d="M176 214 H244 V262 C268 276 318 284 350 298 C366 306 366 322 350 322 H176Z" fill="#8a5230"/>
+  <path d="M160 320 H374 C378 332 372 338 362 338 H170 C160 338 156 330 160 320Z" fill="#ffd23d"/><path d="M262 272 C280 268 290 292 318 320" fill="none" stroke="#c9502f" stroke-width="13" stroke-linecap="round"/><path d="M262 272 C258 292 262 306 270 320" fill="none" stroke="#c9502f" stroke-width="13" stroke-linecap="round"/></svg>`;
+const joelhos = `<svg viewBox="0 0 470 448">${DEFS}<rect width="470" height="448" fill="#12294a"/><circle cx="235" cy="190" r="230" fill="#ffc93a" opacity=".12"/><circle cx="235" cy="190" r="175" fill="#ffc93a" opacity=".16"/><g transform="translate(-80 -831) scale(1.75)">${janela}</g></svg>`;
+P("e3", `<div class="t" style="${alta ? "" : "top:76px;left:40px;right:40px"}"><h1>Como começar 2027?</h1></div><div class="quatro">
+  <div>${lentilha}<i>A</i><b>Lentilha</b></div><div>${roma}<i>B</i><b>Romã</b></div><div>${pedireito}<i>C</i><b>Pé direito</b></div><div style="color:#fff">${joelhos}<i>D</i><b>De joelhos</b></div></div>
+  <div class="pe"><span>Para a letra D, 21 manhãs de oração<br>a partir de 4 de janeiro.</span><span class="marca">Cada Manhã</span></div>`, alta);
+
+// 4. calendário: cada manhã um pouco mais clara
+const mistura = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, "0")).join("");
+const passo = (cores, t) => { const n = (cores.length - 1) * t, i = Math.min(cores.length - 2, Math.floor(n)); return mistura(cores[i], cores[i + 1], n - i); };
+const dias = Array.from({ length: 31 }, (_, i) => { const d = i + 1; if (fase2 && (d < 4 || d > 24)) return ""; if (d < 4 || d > 24) return `<b class="fora" ${d === 1 ? 'style="grid-column:5"' : ""}><em>${d}</em></b>`; const t = (d - 4) / 20;
+  return `<b style="background:linear-gradient(${passo(["#14284c", "#5a6fa3", "#86bbe0"], t)},${passo(["#3a3f73", "#e59a86", "#fff0c4"], t)});color:${t > .62 ? "#14263f" : "#fff"}"><u style="top:${112 - t * 78}px;opacity:${.55 + t * .45}"></u><em>${fase2 ? d - 3 : d}</em></b>`; }).join("");
+P("e4", `<div class="t" style="top:80px"><h1>Separe 21 manhãs para entregar 2027 a Deus.</h1></div><div class="mes${fase2 ? " solto" : ""}">${fase2 ? "" : ["seg", "ter", "qua", "qui", "sex", "sáb", "dom"].map(d => `<span>${d}</span>`).join("")}${dias}</div>
+  <div class="pe"><span>${fase2 ? "Uma por dia, às 6h, no seu e-mail.<br>A primeira chega amanhã." : "De 4 a 24 de janeiro, às 6h,<br>no seu e-mail."}</span><span class="marca">Cada Manhã</span></div>`);
+
+// 5. as sete primeiras
+P("e5", `<div class="t" style="top:76px"><h1>As 7 primeiras manhãs<br>para consagrar o ano</h1></div><ol>${[["A misericórdia antes dos planos", "Lm 3:22-23"], ["Falar com Deus e esperar", "Sl 5:3"], ["Um lugar para orar no dia cheio", "Mc 1:35"], ["Os planos são nossos, os passos são dele", "Pv 16:9"], ["Contar os dias com sabedoria", "Sl 90:12"], ["Eu e a minha casa", "Js 24:15"], ["O trabalho que ninguém vê", "Cl 3:23"]].map(([a, b], i) => `<li><span>${i + 1}</span><span>${a}</span><small>${b}</small></li>`).join("")}</ol>
+  <div class="pe"><span>E mais 14 depois dessas.<br>Uma por dia, às 6h, no seu e-mail.</span><span class="marca">Cada Manhã</span></div>`);
+
+// 6. uma linha, uma oração
+P("e6", `<div class="escreve"><p class="rotulo">Uma linha sobre o dia:</p><p class="linha">Amanhã meu filho faz prova e eu não consigo dormir.<i class="cursor"></i></p></div>
+  <div class="recebe"><p class="rotulo">Uma oração para esse dia:</p><p class="lit">Senhor, amanhã o meu filho vai fazer essa prova. Dá a ele calma, memória e sono bom esta noite. O resultado eu deixo contigo. Amém.</p></div>
+  <div class="pe"><span>Exemplo. Experimente de graça<br>com o seu dia.</span><span class="marca">Cada Manhã</span></div>`, alta);
+
+// 7. temas
+P("e7", `<div class="t" style="${alta ? "" : "top:80px"}"><h1>O que está no seu coração hoje?</h1></div><div class="temas">
+  ${[["Cansaço", "Mateus 11:28-29", "#1c3f66", "#fff"], ["Filhos", "Números 6:24-26", "#ffd75e", "#1b2740"], ["Uma decisão", "Tiago 1:5", "#86bbe0", "#12294a"], ["Saudade de alguém", "João 11:35", "#c9502f", "#fff"], ["Gratidão", "Salmo 103:2", "#fbd3bd", "#5a2314"], ["Recomeço", "Isaías 43:18-19", "#35628e", "#fff"]].map(([a, b, f, c]) => `<div style="background:${f};color:${c}"><b>${a}</b><small>${b}</small></div>`).join("")}</div>
+  <div class="pe"><span>Escolha um tema ou escreva uma linha.<br>A primeira oração é grátis.</span><span class="marca">Cada Manhã</span></div>`, alta);
+
+// 8. como foi?
+P("e8", paisagem(`${sol(520, 1010, 84)}${morros(960, H)}${ipe("translate(-250 410) scale(1.12)")}${casa("translate(640 535) scale(.94)")}${chao(1156)}`)
+  + `<div class="cartao"><p class="q">Quarta-feira, 6h</p><p>Há 2 dias você orou pela entrevista do seu marido.</p><h1>Como foi?</h1><ul><li>Foi respondido</li><li>Ainda esperando</li><li>Não foi como eu pedi</li></ul></div>
+  <div class="pe"><span>Um caderno de orações que<br>lembra dos pedidos. (Exemplo)</span><span class="marca">Cada Manhã</span></div>`);
+
+// 9. conversa
+P("e9", `<header><i>M</i>Mãe</header><div class="papo"><p class="eu">Mãe, tá acordada? Amanhã é a prova do Davi e eu não prego o olho</p><p>Escreve isso no Cada Manhã, filha. Do jeito que você me falou</p><p class="eu">Olha o que veio:</p><p class="eu ora">Senhor, dá ao Davi calma, memória e sono bom esta noite. O resultado eu deixo contigo. Amém.</p><p>Amém. Agora dorme</p></div>
+  <div class="fim"><h2>Escreva uma linha.<br>Receba uma oração.</h2><p><span>Experimente de graça</span><span>Cena ilustrativa</span></p></div>`);
+
+// 10. produto e preço
+P("e10", paisagem(`${sol(250, 960, 92)}${morros(900, H)}${ipe("translate(-250 356) scale(1.2)")}${chao(1150)}`)
+  + `<div class="lado"><h1>Toda manhã, às 6h.</h1><ul><li>A mensagem do dia no seu e-mail</li><li>Uma oração para o que você escrever</li><li>Um caderno que pergunta como foi</li></ul></div><div class="fone"><img src="tela.png" alt=""></div>
+  <div class="preco"><b>R$ 19,90</b><span>por mês.<br>Cancele quando quiser.</span></div>`);
+</script></body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Cada Manhã: imagens da Kiwify e do link</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Literata:opsz,wght@7..72,500;7..72,600&display=swap">
+<link rel="stylesheet" href="base.css"><style>
+.i{position:relative;overflow:hidden;margin:0 0 30px}.i div{position:absolute}.i p{font-weight:500;line-height:1.3}
+#produto{width:1000px;height:1000px}#produto div{left:0;right:0;top:92px;text-align:center}#produto h1{font-size:158px}#produto p{font-size:42px;margin-top:26px}
+#computador{width:1200px;height:400px}#computador div{left:64px;top:74px}#computador h1{font-size:104px}#computador p{font-size:32px;margin-top:20px}
+#celular{width:1080px;height:540px}#celular div{left:64px;top:62px}#celular h1{font-size:118px}#celular p{font-size:38px;margin-top:20px}
+#link{width:1200px;height:630px}#link div{left:72px;top:76px}#link h1{font-size:88px}#link p{font-size:36px;margin-top:26px}
+</style></head><body><script src="arte.js"></script><script>
+// w x h: tamanho; y: chão; c: escala e lugar da casa; o desenho é o mesmo dos anúncios
+const P = (id, w, h, dentro, html) => document.write(`<section class="i" id="${id}"><svg class="arte" viewBox="0 0 ${w} ${h}">${DEFS}<rect width="${w}" height="${h}" fill="url(#gCeu)"/>${dentro}</svg><div>${html}</div></section>`);
+const chao = (y, w, h) => `<path d="M0 ${y + 12} C${w * .2} ${y - 8} ${w * .36} ${y + 20} ${w * .54} ${y + 10} S${w * .85} ${y - 6} ${w} ${y + 12} V${h} H0Z" fill="#1c3f66"/>`;
+const serra = (w, y, h) => `<g transform="scale(${w / 1080} 1)">${morros(y, h)}</g>`;
+P("produto", 1000, 1000, `${sol(690, 600, 84)}${serra(1000, 580, 1000)}${ipe("translate(196 90) scale(1.18)")}${casa("translate(94 -34) scale(1.36)")}${chao(868, 1000, 1000)}`, `<h1>Cada Manhã</h1><p>Uma oração para o dia de hoje.<br>Às 6h, no seu e-mail.</p>`);
+P("computador", 1200, 400, `${sol(1010, 170, 50)}${serra(1200, 200, 400)}${ipe("translate(676 -146) scale(.76)")}${casa("translate(660 -148) scale(.76)")}${chao(354, 1200, 400)}`, `<h1>Cada Manhã</h1><p>Uma oração para o dia de hoje, às 6h.</p>`);
+P("celular", 1080, 540, `${sol(890, 300, 56)}${serra(1080, 320, 540)}${ipe("translate(570 -62) scale(.8)")}${casa("translate(520 -56) scale(.8)")}${chao(474, 1080, 540)}`, `<h1>Cada Manhã</h1><p>Uma oração para o dia de hoje, às 6h.</p>`);
+P("link", 1200, 630, `${sol(1010, 372, 58)}${serra(1200, 370, 630)}${ipe("translate(690 10) scale(.81)")}${casa("translate(660 14) scale(.81)")}${chao(554, 1200, 630)}`, `<h1>Escreva uma linha.<br>Receba uma oração.</h1><p><b>Cada Manhã</b><br>Devocional diário, às 6h.</p>`);
+</script></body></html>

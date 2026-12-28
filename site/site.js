@@ -26,7 +26,7 @@ const contados = new Set();
 function conta(evento, padrao, dados) {
   if (!NO_AR || contados.has(evento)) return;
   contados.add(evento);
-  try { navigator.sendBeacon(C.API + "/api/evento", new Blob([JSON.stringify({ s: ref, e: evento, p: "manha", src: (origem.utm_source || origem.src || "").slice(0, 40) })], { type: "text/plain" })); } catch { /* o contador não pode travar a venda */ }
+  try { navigator.sendBeacon(C.API + "/api/evento", new Blob([JSON.stringify({ s: ref, e: evento, p: "manha", src: (origem.utm_content || origem.src || origem.utm_source || "").slice(0, 40) })], { type: "text/plain" })); } catch { /* o contador não pode travar a venda */ }
   if (padrao && window.fbq) fbq("track", padrao, dados || {});
 }
 if (C.PIXEL && NO_AR) {
@@ -51,7 +51,7 @@ $("calendario").replaceChildren(...["seg", "ter", "qua", "qui", "sex", "sáb", "
 // Só os títulos da primeira semana. As mensagens completas ficam no servidor, para quem assina.
 const SEMANA_1 = [["A misericórdia antes dos planos", "Lamentações 3:22-23"], ["Falar com Deus e esperar", "Salmo 5:3"], ["Um lugar para orar no dia cheio", "Marcos 1:35"], ["Os planos são nossos, os passos são dele", "Provérbios 16:9"],
   ["Contar os dias com sabedoria", "Salmo 90:12"], ["Eu e a minha casa", "Josué 24:15"], ["O trabalho que ninguém vê", "Colossenses 3:23"]];
-$("dias").replaceChildren(...SEMANA_1.map(([titulo, ref], i) => el("li", {}, el("b", { textContent: i + 1 }), el("span", {}, titulo, el("small", { textContent: ref })))), el("li", { textContent: "E mais 14 manhãs, até 24 de janeiro." }));
+$("dias").replaceChildren(...SEMANA_1.map(([titulo, ref], i) => el("li", {}, el("b", { textContent: i + 1 }), el("span", {}, titulo, el("small", { textContent: ref })))), el("li", { textContent: antes ? "E mais 14 manhãs, até 24 de janeiro." : "E mais 14 manhãs, uma por dia." }));
 
 /* ---------- amostra grátis ---------- */
 let tema = null, ocupado = false;

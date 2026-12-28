@@ -1230,6 +1230,16 @@ def _funil(dias):
                      ("CheckoutMensal", "Clicou em assinar (mensal)"), ("CheckoutAnual", "Clicou em assinar (anual)")):
         print(f"{nome:32} {n.get(ev, 0):6}   {100 * n.get(ev, 0) / base:5.1f}%")
     print(f"{'Assinantes novos (Kiwify)':32} {pagas:6}   {100 * pagas / base:5.1f}%")
+    # por anúncio: o site manda o utm_content (o nome do anúncio). Os e-mails de recuperação e quem chega sem link marcado aparecem pelo nome da origem
+    origens = _todos("""SELECT e.src src, COUNT(DISTINCT e.sessao) n, COUNT(DISTINCT CASE WHEN g.evento='AmostraPronta' THEN e.sessao END) gratis,
+                            COUNT(DISTINCT CASE WHEN g.evento LIKE 'Checkout%' THEN e.sessao END) clique, COUNT(DISTINCT m.id) assinou
+                        FROM eventos e LEFT JOIN eventos g ON g.sessao=e.sessao AND g.pagina='manha' LEFT JOIN manha_assinantes m ON m.ref=e.sessao
+                        WHERE e.pagina='manha' AND e.evento='Entrou' AND e.quando>=? GROUP BY e.src ORDER BY assinou DESC, clique DESC, n DESC LIMIT 25""", ini)
+    if origens:
+        print(f"\n{'Por anúncio':40} {'abriu':>7} {'grátis':>7} {'clicou':>7} {'assinou':>8}")
+        for r in origens:
+            nome = re.sub(r"[^\w .:/|+-]", "", r["src"] or "") or "sem marcação"  # qualquer um pode mandar esse texto: tira o que não é nome
+            print(f"{nome:40} {r['n']:7} {r['gratis']:7} {r['clique']:7} {r['assinou']:8}")
 
 
 def _achar(email):
