@@ -5,7 +5,7 @@ const RAIZ = path.resolve(__dirname, '..'), P = RAIZ + '/prototipo/', SAIDA = RA
 globalThis.window = globalThis;
 for (const f of ['versiculos', 'textos', 'dias', 'prompt']) require(P + f + '.js');
 const FRASES = require('./frases_cuidado.json');
-const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), nome = s => e(s).replace(/\{nome\}/g, 'Ana');
+const e = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'), nome = s => e(s).replace(/\{nome\}/g, 'Lúcia');
 const texto = ref => VERSICULOS.find(v => v.ref === ref).texto;
 const linhas = n => '<i class="linha"></i>'.repeat(n), lista = l => `<ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>`;
 const marcar = (...l) => `<p class="marcar">${l.map(x => `<span><i></i>${x}</span>`).join('')}</p>`;
@@ -23,7 +23,7 @@ const pastoral = `<section class="capa"><p class="marca">Cada Manhã</p><h1>Revi
 <li><b>Amplitude.</b> Alguma frase soaria estranha numa igreja batista, presbiteriana, pentecostal ou neopentecostal?</li>
 <li><b>Regras da IA.</b> Falta alguma proibição?</li></ol>
 <p>Marque <b>Pode ir</b> ou <b>Mudar</b> em cada mensagem e anote na linha. Se o tempo for curto, comece pelas regras da IA e pelos pontos de dúvida, na próxima página. Depois leia as 7 primeiras manhãs.</p>
-<p>Neste documento, "Ana" ocupa o lugar do nome de quem assina. O texto bíblico é da Bíblia Livre (CC BY 3.0 BR), às vezes em trecho, marcado com (…).</p>
+<p>Neste documento, "Lúcia" ocupa o lugar do nome de quem assina. O texto bíblico é da Bíblia Livre (CC BY 3.0 BR), às vezes em trecho, marcado com (…).</p>
 <div class="caixa"><b>Quem revisou</b><div class="campos"><span>Nome</span>${linhas(1)}<span>Igreja</span>${linhas(1)}<span>Data</span>${linhas(1)}</div></div></section>
 
 <section><h2>As regras da IA</h2>
@@ -54,7 +54,7 @@ const saude = `<section class="capa"><p class="marca">Cada Manhã</p><h1>Revisã
 <li>Nos outros casos, inclusive tristeza e luto comuns, a pessoa recebe a mensagem do dia.</li></ol>
 <div class="caixa"><b>O que o sistema não faz</b>${lista(['Não avisa ninguém: nem família, nem a nossa equipe, nem serviço de emergência.', 'Não faz diagnóstico nem acompanha a pessoa depois.', 'Pode errar. O filtro e a IA foram testados com frases inventadas por nós, não com casos reais.'])}</div>
 <div class="caixa"><b>Quem revisou</b><div class="campos"><span>Nome</span>${linhas(1)}<span>Registro</span>${linhas(1)}<span>Data</span>${linhas(1)}</div></div></section>
-<section><h2>As respostas fixas</h2>${resposta('Risco de suicídio ou autolesão', 'É a tela inteira que a pessoa vê, com o nome dela no lugar de Ana.', CUIDADO.crise)}
+<section><h2>As respostas fixas</h2>${resposta('Risco de suicídio ou autolesão', 'É a tela inteira que a pessoa vê, com o nome dela no lugar de Lúcia.', CUIDADO.crise)}
 ${resposta('Violência', 'Aparece para quem conta que sofre agressão, ameaça ou abuso, ou que alguém da casa sofre.', CUIDADO.violencia)}</section>
 <section><h2>O que o filtro reconhece</h2><p>São as frases dos nossos testes. O filtro também pega variações delas.</p>
 <h3>Abrem a resposta de crise</h3>${frases(FRASES.crise)}<h3>Abrem a resposta de violência</h3>${frases(FRASES.violencia)}
